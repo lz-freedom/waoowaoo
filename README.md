@@ -96,7 +96,7 @@ npm install
 参考 `.env.example`，最少配置：
 
 ```bash
-DATABASE_URL=postgresql://<db-host>:<db-port>/ivibemovie?schema=public
+DATABASE_URL=postgresql://postgres:***@<host>:<port>/ivibemovie?schema=public
 PG_BOSS_SCHEMA=pgboss
 ```
 

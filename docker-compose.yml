@@ -4,13 +4,13 @@ services:
     container_name: ivibemovie-app
     restart: unless-stopped
     environment:
-      DATABASE_URL: "${DATABASE_URL:?Please set DATABASE_URL}"
+      DATABASE_URL: "postgresql://***:****@****:5432/ivibemovie"
       STORAGE_TYPE: local
       NEXTAUTH_URL: "http://localhost:3533"
-      NEXTAUTH_SECRET: "${NEXTAUTH_SECRET:?Please set NEXTAUTH_SECRET}"
-      CRON_SECRET: "${CRON_SECRET:?Please set CRON_SECRET}"
-      INTERNAL_TASK_TOKEN: "${INTERNAL_TASK_TOKEN:?Please set INTERNAL_TASK_TOKEN}"
-      API_ENCRYPTION_KEY: "${API_ENCRYPTION_KEY:?Please set API_ENCRYPTION_KEY}"
+      NEXTAUTH_SECRET: "ivibemovie-default-secret-2026"
+      CRON_SECRET: "ivibemovie-docker-cron-secret"
+      INTERNAL_TASK_TOKEN: "ivibemovie-docker-task-token"
+      API_ENCRYPTION_KEY: "ivibemovie-opensource-fixed-key-2026"
       WATCHDOG_INTERVAL_MS: "30000"
       TASK_HEARTBEAT_TIMEOUT_MS: "90000"
       QUEUE_CONCURRENCY_IMAGE: "50"
