@@ -72,7 +72,7 @@ export function ProviderCardShell({
             <Button
               onClick={() => state.setShowTutorial(true)}
               variant="outline"
-              className="h-7 gap-1 px-2 text-[12px] font-medium"
+              className="h-7 gap-1 px-2 text-[13px] font-medium"
             >
               <AppIcon name="bookOpen" className="h-3 w-3" />
               {t('tutorial.button')}

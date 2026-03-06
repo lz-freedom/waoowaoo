@@ -28,7 +28,7 @@ export function ProviderBaseFields({ provider, t, state }: ProviderBaseFieldsPro
     <>
       <div className="px-3.5 pt-2.5">
         <div className="flex items-center gap-2.5 rounded-xl border border-border bg-muted/40 px-3 py-2">
-          <span className="w-[64px] shrink-0 whitespace-nowrap text-[12px] font-semibold text-foreground">
+          <span className="w-[64px] shrink-0 whitespace-nowrap text-[13px] font-semibold text-foreground">
             {t('apiKeyLabel')}
           </span>
           {state.isEditing ? (
@@ -38,7 +38,7 @@ export function ProviderBaseFields({ provider, t, state }: ProviderBaseFieldsPro
                 value={state.tempKey}
                 onChange={(event) => state.setTempKey(event.target.value)}
                 placeholder={t('enterApiKey')}
-                className="h-8 flex-1 px-3 py-1.5 text-[12px]"
+                className="h-8 flex-1 px-3 py-1.5 text-[13px]"
                 autoFocus
               />
               <Button
@@ -64,7 +64,7 @@ export function ProviderBaseFields({ provider, t, state }: ProviderBaseFieldsPro
             <div className="flex min-w-0 flex-1 items-center gap-2">
               {provider.hasApiKey ? (
                 <>
-                  <span className="min-w-0 max-w-[220px] flex-1 truncate rounded-lg border border-border bg-background px-3 py-1.5 font-mono text-[12px] text-muted-foreground">
+                  <span className="min-w-0 max-w-[220px] flex-1 truncate rounded-lg border border-border bg-background px-3 py-1.5 font-mono text-[13px] text-muted-foreground">
                     {state.showKey ? provider.apiKey : state.maskedKey}
                   </span>
                   <div className="flex shrink-0 items-center gap-1">
@@ -96,7 +96,7 @@ export function ProviderBaseFields({ provider, t, state }: ProviderBaseFieldsPro
                 <Button
                   onClick={state.startEditKey}
                   variant="secondary"
-                  className="h-7 px-2.5 text-[12px] font-semibold"
+                  className="h-7 px-2.5 text-[13px] font-semibold"
                 >
                   <AppIcon name="plus" className="h-3.5 w-3.5" />
                   <span>{t('connect')}</span>
@@ -111,7 +111,7 @@ export function ProviderBaseFields({ provider, t, state }: ProviderBaseFieldsPro
         <div className="px-3.5 pb-2.5 pt-2">
           <div className="flex items-center gap-2.5 rounded-xl border border-border bg-muted/40 px-3 py-2">
             <div className="flex w-full items-center gap-2">
-              <span className="w-[64px] shrink-0 whitespace-nowrap text-[12px] font-semibold text-muted-foreground">
+              <span className="w-[64px] shrink-0 whitespace-nowrap text-[13px] font-semibold text-muted-foreground">
                 {t('baseUrl')}
               </span>
               {state.isEditingUrl ? (
@@ -121,7 +121,7 @@ export function ProviderBaseFields({ provider, t, state }: ProviderBaseFieldsPro
                     value={state.tempUrl}
                     onChange={(event) => state.setTempUrl(event.target.value)}
                     placeholder={baseUrlPlaceholder}
-                    className="h-8 flex-1 px-3 py-1.5 font-mono text-[12px]"
+                    className="h-8 flex-1 px-3 py-1.5 font-mono text-[13px]"
                     autoFocus
                   />
                   <Button
@@ -146,14 +146,14 @@ export function ProviderBaseFields({ provider, t, state }: ProviderBaseFieldsPro
               ) : (
                 <div className="flex min-w-0 flex-1 items-center gap-2">
                   {provider.baseUrl ? (
-                    <span className="min-w-0 flex-1 truncate rounded-lg border border-border bg-background px-3 py-1.5 font-mono text-[12px] text-muted-foreground">
+                    <span className="min-w-0 flex-1 truncate rounded-lg border border-border bg-background px-3 py-1.5 font-mono text-[13px] text-muted-foreground">
                       {provider.baseUrl}
                     </span>
                   ) : (
                     <Button
                       onClick={state.startEditUrl}
                       variant="secondary"
-                      className="h-7 px-2.5 text-[12px] font-semibold"
+                      className="h-7 px-2.5 text-[13px] font-semibold"
                     >
                       <AppIcon name="plus" className="h-3.5 w-3.5" />
                       <span>{t('configureBaseUrl')}</span>

@@ -155,7 +155,7 @@ export function VideoEditorStage({
 
                 <button
                     onClick={handleExport}
-                    className="inline-flex items-center justify-center bg-emerald-100 text-emerald-700 hover:bg-emerald-200 px-4 py-2"
+                    className="inline-flex items-center justify-center bg-accent/[0.12] text-accent hover:bg-accent/[0.2] px-4 py-2"
                 >
                     {t('editor.toolbar.export')}
                 </button>

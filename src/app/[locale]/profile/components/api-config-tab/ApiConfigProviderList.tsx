@@ -83,12 +83,12 @@ export function ApiConfigProviderList({
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2 text-sm">
-              {labels.builtinProviders}
-              <Badge variant="secondary" className="h-5 px-1.5 text-[10px]">
-                {builtinProviders.length}
-              </Badge>
-            </CardTitle>
+              <CardTitle className="flex items-center gap-2 text-sm">
+                {labels.builtinProviders}
+                <Badge variant="count">
+                  {builtinProviders.length}
+                </Badge>
+              </CardTitle>
           </CardHeader>
           <CardContent>
             {builtinProviders.length > 0 ? (
@@ -123,14 +123,16 @@ export function ApiConfigProviderList({
             <div className="flex items-center justify-between gap-3">
               <CardTitle className="flex items-center gap-2 text-sm">
                 {labels.customProviders}
-                <Badge variant="secondary" className="h-5 px-1.5 text-[10px]">
+                <Badge variant="count">
                   {customProviders.length}
                 </Badge>
               </CardTitle>
               <Button
                 onClick={onAddGeminiProvider}
-                className="h-8 cursor-pointer px-3 text-sm font-semibold"
+                size="compact"
+                className="cursor-pointer px-3 text-[13px] font-semibold"
               >
+                <AppIcon name="plus" className="h-4 w-4" />
                 {labels.addGeminiProvider}
               </Button>
             </div>

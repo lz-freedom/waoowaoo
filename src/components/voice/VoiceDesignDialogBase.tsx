@@ -327,7 +327,7 @@ export default function VoiceDesignDialogBase({
                 <button
                   onClick={handleConfirmSelection}
                   disabled={selectedIndex === null}
-                  className="inline-flex items-center justify-center bg-emerald-100 text-emerald-700 hover:bg-emerald-200 flex-1 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed text-sm font-medium"
+                  className="inline-flex items-center justify-center bg-accent/[0.12] text-accent hover:bg-accent/[0.2] flex-1 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed text-sm font-medium"
                 >
                   {tv('confirmUse')}
                 </button>

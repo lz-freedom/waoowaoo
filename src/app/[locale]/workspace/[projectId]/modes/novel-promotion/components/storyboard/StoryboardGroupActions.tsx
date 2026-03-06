@@ -92,7 +92,7 @@ export default function StoryboardGroupActions({
 
       <button
         onClick={onAddPanel}
-        className="inline-flex items-center justify-center rounded-md bg-emerald-100 px-3 py-2 text-sm font-medium text-emerald-700 transition-colors hover:bg-emerald-200 px-3 py-1.5 text-xs rounded-xl transition-all flex items-center gap-1.5 shadow-sm"
+        className="inline-flex items-center justify-center rounded-md bg-accent/[0.12] px-3 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent/[0.2] px-3 py-1.5 text-xs rounded-xl transition-all flex items-center gap-1.5 shadow-sm"
       >
         <AppIcon name="plusMd" className="h-3.5 w-3.5" />
         <span>{t('group.addPanel')}</span>

@@ -53,7 +53,7 @@ export default function StoryboardHeader({
 
         <div className="flex flex-wrap items-center gap-2">
           {runningCount > 0 ? (
-            <Badge variant="outline" className="gap-1 border-sky-200 bg-sky-100 text-sky-700">
+            <Badge variant="outline" className="gap-1 border-accent/[0.25] bg-accent/[0.08] text-accent">
               <span className="h-2 w-2 animate-pulse rounded-full bg-current" />
               <span className="inline-flex items-center gap-1.5">
                 <TaskStatusInline state={storyboardTaskRunningState} />

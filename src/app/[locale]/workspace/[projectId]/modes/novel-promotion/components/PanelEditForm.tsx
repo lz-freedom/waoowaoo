@@ -178,7 +178,7 @@ export function LocationPickerModal({
                     onClick={() => onSelect(loc.name)}
                     className={`rounded-md border px-3 py-3 text-left transition-colors ${
                       isSelected
-                        ? 'border-emerald-200 bg-emerald-100 text-emerald-700'
+                        ? 'border-accent/[0.25] bg-accent/[0.12] text-accent'
                         : 'border-border bg-muted/60 text-muted-foreground hover:bg-muted'
                     }`}
                   >
@@ -187,7 +187,7 @@ export function LocationPickerModal({
                       <span>{loc.name}</span>
                     </div>
                     {isSelected ? (
-                      <span className="text-xs text-emerald-700">{ts('panel.selected')}</span>
+                      <span className="text-xs text-accent">{ts('panel.selected')}</span>
                     ) : null}
                   </button>
                 )

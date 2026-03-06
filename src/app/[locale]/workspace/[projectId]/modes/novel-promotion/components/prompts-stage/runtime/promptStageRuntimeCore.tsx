@@ -61,7 +61,7 @@ export function usePromptStageActions({
   const isAnyTaskRunning = runningCount > 0 || isBatchSubmitting
 
   const getGenerateButtonToneClass = (shot: NovelPromotionShot) => {
-    if (shot.imageUrl) return 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
+    if (shot.imageUrl) return 'bg-accent/[0.12] text-accent hover:bg-accent/[0.2]'
     if (isShotTaskRunning(shot)) return 'border border-border bg-muted/50 hover:bg-muted'
     return 'bg-primary text-primary-foreground hover:bg-primary/90'
   }

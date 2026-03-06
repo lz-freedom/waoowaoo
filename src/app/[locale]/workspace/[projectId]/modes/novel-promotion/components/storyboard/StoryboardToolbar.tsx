@@ -54,7 +54,7 @@ export default function StoryboardToolbar({
         <button
           onClick={onAddStoryboardGroupAtStart}
           disabled={addingStoryboardGroup}
-          className="group flex items-center gap-2 px-4 py-2 border-2 border-dashed border-border hover:border-emerald-300 hover:bg-emerald-100 rounded-lg text-muted-foreground hover:text-emerald-700 transition-all"
+          className="group flex items-center gap-2 px-4 py-2 border-2 border-dashed border-border hover:border-accent/[0.35] hover:bg-accent/[0.12] rounded-lg text-muted-foreground hover:text-accent transition-all"
         >
           {addingStoryboardGroup ? (
             <TaskStatusInline state={addingStoryboardGroupState} />

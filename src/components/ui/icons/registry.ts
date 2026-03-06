@@ -57,6 +57,8 @@ import {
   Search,
   Settings,
   Sparkles,
+  Sun,
+  Moon,
   SquarePen,
   Trash2,
   TriangleAlert,
@@ -182,6 +184,8 @@ export const iconRegistry = {
   cpu: Cpu,
   film: Film,
   folderOpen: FolderOpen,
+  sun: Sun,
+  moon: Moon,
 } as const satisfies Record<string, LucideIcon>
 
 export type AppIconName = keyof typeof iconRegistry

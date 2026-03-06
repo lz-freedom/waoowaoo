@@ -211,7 +211,7 @@ export function ApiConfigTabContainer() {
   ]
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full min-h-0 flex-col">
       <ApiConfigToolbar
         title={t('title')}
         saveStatus={saveStatus}
@@ -222,8 +222,8 @@ export function ApiConfigTabContainer() {
       />
 
       <div className="flex-1 overflow-y-auto">
-        <div className="w-full space-y-6 p-6">
-          <Card className="rounded-2xl shadow-sm">
+        <div className="w-full space-y-5 p-5">
+          <Card className="rounded-2xl border-border bg-card shadow-sm">
             <CardHeader className="pb-3">
               <div className="mb-1 flex items-center gap-2 px-1">
                 <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg border border-border bg-muted text-muted-foreground">
@@ -231,7 +231,7 @@ export function ApiConfigTabContainer() {
                 </span>
                 <h2 className="text-[15px] font-semibold text-foreground">{t('defaultModels')}</h2>
               </div>
-              <p className="px-1 text-[12px] text-muted-foreground">
+              <p className="px-1 text-[13px] text-muted-foreground">
                 {t('defaultModel.hint')}
               </p>
             </CardHeader>
@@ -261,14 +261,14 @@ export function ApiConfigTabContainer() {
                 return (
                   <Card
                     key={card.field}
-                    className="w-full border-border bg-muted/30 shadow-none"
+                    className="w-full border-border bg-muted/45 shadow-none"
                   >
                     <CardContent className="space-y-2 p-2.5">
                       <div className="flex items-center gap-2">
                         <span className={MONO_ICON_BADGE}>
                           <ModelIcon />
                         </span>
-                        <span className="text-[12px] font-semibold text-foreground">
+                        <span className="text-[13px] font-semibold text-foreground">
                           {card.title}
                         </span>
                       </div>
@@ -327,7 +327,7 @@ export function ApiConfigTabContainer() {
                                 nextValue === EMPTY_MODEL_VALUE ? '' : nextValue,
                               )}
                           >
-                            <SelectTrigger className="h-8 text-[12px]">
+                            <SelectTrigger controlSize="compact">
                               <SelectValue placeholder={t('selectDefault')} />
                             </SelectTrigger>
                             <SelectContent>
@@ -403,7 +403,7 @@ export function ApiConfigTabContainer() {
                 })
               }
             >
-              <SelectTrigger>
+              <SelectTrigger controlSize="default">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -427,7 +427,7 @@ export function ApiConfigTabContainer() {
                 })
               }
               placeholder={tp('name')}
-              className="h-10"
+              controlSize="large"
             />
           </div>
 
@@ -445,7 +445,8 @@ export function ApiConfigTabContainer() {
                 })
               }
               placeholder={t('baseUrl')}
-              className="h-10 font-mono"
+              controlSize="large"
+              className="font-mono"
             />
           </div>
 
@@ -463,7 +464,7 @@ export function ApiConfigTabContainer() {
                 })
               }
               placeholder={t('apiKeyLabel')}
-              className="h-10"
+              controlSize="large"
             />
           </div>
         </div>

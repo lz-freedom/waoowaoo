@@ -133,7 +133,7 @@ export default function ImageSectionCandidateMode({
         </div>
       </div>
 
-      <div className="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700 absolute top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 text-xs">
+      <div className="inline-flex items-center rounded-full bg-accent/[0.12] px-2 py-0.5 text-xs font-medium text-accent absolute top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 text-xs">
         {t('image.candidateCount', { count: safeSelectedIndex + 1 })}/{validCandidates.length}
         {candidateData.candidates.length > validCandidates.length &&
           ` (${t('image.candidateGenerating', { count: candidateData.candidates.length - validCandidates.length })})`}

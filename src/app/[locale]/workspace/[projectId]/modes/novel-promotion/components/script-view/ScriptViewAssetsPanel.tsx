@@ -471,7 +471,7 @@ export default function ScriptViewAssetsPanel({
                                     return next
                                   })
                                 }}
-                                className={`relative w-full rounded-lg overflow-hidden border-2 ${isThisAppearanceSelected ? 'border-emerald-300' : 'border-transparent hover:border-primary/40'}`}
+                                className={`relative w-full rounded-lg overflow-hidden border-2 ${isThisAppearanceSelected ? 'border-accent/[0.35]' : 'border-transparent hover:border-primary/40'}`}
                               >
                                 <div className="aspect-square bg-muted">
                                   {previewUrl ? (
@@ -616,7 +616,7 @@ export default function ScriptViewAssetsPanel({
                               return next
                             })
                           }}
-                          className={`relative w-full overflow-hidden rounded-lg border-2 text-left transition-colors ${isSelected ? 'border-emerald-300' : 'border-transparent hover:border-primary/40'}`}
+                          className={`relative w-full overflow-hidden rounded-lg border-2 text-left transition-colors ${isSelected ? 'border-accent/[0.35]' : 'border-transparent hover:border-primary/40'}`}
                         >
                           <div className="aspect-video bg-muted">
                             {previewImage ? (

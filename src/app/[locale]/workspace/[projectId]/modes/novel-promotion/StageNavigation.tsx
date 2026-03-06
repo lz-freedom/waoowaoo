@@ -61,7 +61,7 @@ export function StageNavigation({
         const className = `px-5 py-2.5 rounded-xl transition-all font-medium inline-block ${isCurrent
           ? 'bg-primary text-primary-foreground shadow-sm'
           : isEnabled
-            ? 'bg-secondary text-secondary-foreground hover:bg-secondary/80 cursor-pointer'
+            ? 'border border-border bg-card text-foreground hover:bg-muted cursor-pointer'
             : 'bg-muted text-muted-foreground cursor-not-allowed pointer-events-none'
           }`
 

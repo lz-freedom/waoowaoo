@@ -100,7 +100,7 @@ export default function LanguageSwitcher() {
                     onClick={() => setIsMenuOpen((prev) => !prev)}
                     aria-label={SWITCH_CONFIRM_COPY[targetLocale].triggerLabel}
                     aria-expanded={isMenuOpen}
-                    className="inline-flex items-center justify-center border border-input bg-background hover:bg-accent hover:text-accent-foreground inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm"
+                    className="inline-flex h-9 items-center justify-center gap-2 rounded-sm border border-border/80 bg-card/80 px-3 font-mono text-[13px] text-muted-foreground transition-colors hover:border-accent/40 hover:text-accent"
                 >
                     <AppIcon name="globe" className="h-4 w-4" />
                     <span>{LANGUAGE_LABELS[currentLocale]}</span>
@@ -108,7 +108,7 @@ export default function LanguageSwitcher() {
                 </button>
 
                 {isMenuOpen ? (
-                    <div className="rounded-xl border border-border bg-card shadow-lg absolute right-0 z-50 mt-2 w-44 rounded-xl p-2">
+                    <div className="absolute right-0 z-50 mt-2 w-44 rounded-sm border border-border bg-card p-2 shadow-md">
                         {(Object.entries(LANGUAGE_LABELS) as Array<[Locale, string]>).map(([locale, label]) => {
                             const isActive = locale === currentLocale
                             return (
@@ -116,9 +116,9 @@ export default function LanguageSwitcher() {
                                     key={locale}
                                     type="button"
                                     onClick={() => requestLanguageSwitch(locale)}
-                                    className={`w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${isActive
-                                        ? 'bg-primary/10 text-foreground'
-                                        : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+                                    className={`w-full rounded-sm px-3 py-2 text-left font-mono text-[13px] transition-colors ${isActive
+                                        ? 'bg-accent/[0.12] text-accent'
+                                        : 'text-muted-foreground hover:bg-[color:var(--bg-hover)] hover:text-foreground'
                                         }`}
                                 >
                                     {label}

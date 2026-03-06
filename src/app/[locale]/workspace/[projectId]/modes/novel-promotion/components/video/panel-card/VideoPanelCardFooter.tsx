@@ -48,7 +48,7 @@ export default function VideoPanelCardFooter({ runtime }: VideoPanelCardFooterPr
                     key={voiceLine.id}
                     onClick={() => void lipSync.executeLipSync(voiceLine)}
                     variant="outline"
-                    className="h-auto w-full justify-start rounded-lg p-3 text-left hover:border-primary/50 hover:bg-blue-50"
+                    className="h-auto w-full justify-start rounded-lg p-3 text-left hover:border-primary/50 hover:bg-accent/[0.08]"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-muted-foreground">{voiceLine.speaker}</span>

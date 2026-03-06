@@ -56,9 +56,9 @@ function RemovableBadge({
 }) {
   const toneClassName =
     tone === 'info'
-      ? 'border-sky-200 bg-sky-100 text-sky-700'
+      ? 'border-accent/[0.25] bg-accent/[0.08] text-accent'
       : tone === 'success'
-        ? 'border-emerald-200 bg-emerald-100 text-emerald-700'
+        ? 'border-accent/[0.25] bg-accent/[0.12] text-accent'
         : ''
   return (
     <Badge variant="outline" className={`gap-1.5 pr-1 ${toneClassName}`.trim()}>
@@ -93,7 +93,7 @@ export default function PanelEditFormV2({
   return (
     <div className="space-y-3" data-mode={uiMode}>
       {saveStatus === 'saving' || isSaving ? (
-        <Badge variant="outline" className="w-fit gap-1 border-sky-200 bg-sky-100 text-sky-700">
+        <Badge variant="outline" className="w-fit gap-1 border-accent/[0.25] bg-accent/[0.08] text-accent">
           <span className="h-2 w-2 animate-pulse rounded-full bg-current" />
           {t('common.saving')}
         </Badge>
@@ -125,7 +125,7 @@ export default function PanelEditFormV2({
                 key={hint.id}
                 className={`rounded border px-2 py-1.5 text-xs ${hint.level === 'warning'
                     ? 'border-amber-200 bg-amber-100/80 text-amber-800'
-                    : 'border-sky-200 bg-sky-100/80 text-sky-800'
+                    : 'border-accent/[0.25] bg-accent/[0.08] text-sky-800'
                   }`}
               >
                 <p className="font-medium">{hint.title}</p>

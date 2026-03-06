@@ -192,7 +192,7 @@ function ToastContainer({
 function getToastStyle(type: Toast['type']): string {
     switch (type) {
         case 'success':
-            return 'bg-emerald-100 text-emerald-700 border-[color:color-mix(in_srgb,#15803d_22%,transparent)]'
+            return 'bg-accent/[0.12] text-accent border-[color:color-mix(in_srgb,#15803d_22%,transparent)]'
         case 'error':
             return 'bg-destructive/10 text-destructive border-[color:color-mix(in_srgb,#b91c1c_22%,transparent)]'
         case 'warning':

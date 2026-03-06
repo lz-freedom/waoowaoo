@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 import Navbar from '@/components/Navbar'
 import { buttonVariants } from '@/components/ui/button'
+import { AppIcon } from '@/components/ui/icons'
 import { cn } from '@/lib/utils'
 
 export default function Home() {
@@ -13,69 +14,110 @@ export default function Home() {
 
   return (
     <div className="min-h-screen overflow-hidden bg-background font-sans selection:bg-primary/20">
-      {/* Navbar */}
       <div className="relative z-50">
         <Navbar />
       </div>
 
-      {/* Background */}
       <div className="fixed inset-0 z-0 pointer-events-none">
-        <div className="absolute inset-0 bg-[radial-gradient(1200px_600px_at_80%_-10%,rgba(138,170,255,0.12),transparent),radial-gradient(900px_500px_at_0%_100%,rgba(148,163,184,0.16),transparent)]"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(1200px_620px_at_85%_-15%,rgba(255,92,0,0.14),transparent),radial-gradient(960px_520px_at_0%_100%,rgba(255,92,0,0.08),transparent)]" />
       </div>
 
-      <main className="relative z-10">
-        <section className="relative min-h-screen flex items-center justify-center -mt-16 px-4 sm:px-8 lg:px-12">
-          <div className="w-full grid lg:grid-cols-2 gap-16 items-center">
-            <div className="text-left space-y-8 animate-slide-up" style={{ animationDuration: '0.8s' }}>
-              <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.1] animate-fade-in" style={{ animationDelay: '0.2s' }}>
-                <span className="block text-foreground">
-                  {t('title')}
-                </span>
-                <span className="text-primary">
-                  {t('subtitle')}
-                </span>
-              </h1>
+      <main className="relative z-10 mx-auto w-full max-w-[1480px] px-4 pb-14 pt-8 sm:px-6 lg:px-8">
+        <section className="grid min-h-[calc(100vh-8.5rem)] items-start gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10">
+          <div className="space-y-7 text-left animate-slide-up" style={{ animationDuration: '0.8s' }}>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/35 bg-accent/[0.12] px-3 py-1 font-mono text-[12px] tracking-[0.18em] uppercase text-accent">
+              <span className="text-[8px]">●</span>
+              AI VIDEO WORKSPACE
+            </span>
 
-              <div className="flex flex-wrap gap-4 pt-4 animate-fade-in" style={{ animationDelay: '0.6s' }}>
-                {session ? (
-                  <Link
-                    href="/workspace"
-                    className={cn(buttonVariants({ size: 'lg' }), 'rounded-xl px-8 py-4 font-semibold')}
-                  >
-                    {t('enterWorkspace')}
-                  </Link>
-                ) : (
-                  <Link
-                    href="/auth/signup"
-                    className={cn(buttonVariants({ size: 'lg' }), 'rounded-xl px-8 py-4 font-semibold')}
-                  >
-                    {t('getStarted')}
-                  </Link>
-                )}
-              </div>
+            <h1 className="animate-fade-in text-4xl font-semibold leading-[1.06] tracking-[-0.04em] md:text-6xl xl:text-7xl" style={{ animationDelay: '0.2s' }}>
+              <span className="block text-foreground">{t('title')}</span>
+              <span className="brand-gradient-text">{t('subtitle')}</span>
+            </h1>
+
+            <div className="animate-fade-in pt-1" style={{ animationDelay: '0.45s' }}>
+              <p className="max-w-2xl font-mono text-[15px] leading-relaxed text-secondary">
+                统一项目、资产与工作台流程。保持 OpenFang 视觉语言的同时，强化可读性和编辑效率。
+              </p>
             </div>
 
-            <div className="relative h-[600px] hidden lg:flex items-center justify-center animate-scale-in" style={{ animationDuration: '1s' }}>
-              <div className="relative w-full aspect-square">
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[radial-gradient(circle,rgba(148,163,184,0.2),transparent_65%)] rounded-full blur-3xl opacity-70"></div>
-                <div className="absolute top-0 right-10 h-80 w-64 rounded-3xl border border-border bg-card shadow-sm transform rotate-6 animate-float-delayed"></div>
-                <div className="absolute bottom-10 left-10 h-80 w-72 rounded-3xl border border-border bg-muted/40 shadow-sm transform -rotate-3 animate-float-slow"></div>
-                <div className="absolute top-1/2 left-1/2 h-96 w-80 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-3xl border border-border bg-card shadow-lg animate-float">
-                  <div className="p-6 h-full flex flex-col">
-                    <div className="group relative mb-6 h-48 w-full overflow-hidden rounded-2xl bg-muted">
-                      <div className="absolute inset-0 bg-primary/10 transition-colors group-hover:bg-primary/20"></div>
-                      <div className="absolute top-4 right-4 h-8 w-8 rounded-full bg-background"></div>
-                      <div className="absolute bottom-4 left-4 h-12 w-12 rotate-12 rounded-lg bg-card"></div>
-                    </div>
-                    <div className="space-y-3">
-                      <div className="h-3 w-3/4 rounded-full bg-muted"></div>
-                      <div className="h-3 w-1/2 rounded-full bg-muted"></div>
-                      <div className="pt-4 flex gap-2">
-                        <div className="h-10 w-10 rounded-full border border-border bg-background"></div>
-                        <div className="h-10 flex-1 rounded-full border border-border bg-primary/15"></div>
-                      </div>
-                    </div>
+            <div className="flex flex-wrap gap-3 pt-1 animate-fade-in" style={{ animationDelay: '0.58s' }}>
+              {session ? (
+                <Link
+                  href="/workspace"
+                  className={cn(buttonVariants({ size: 'lg' }), 'rounded-sm px-7 tracking-wide')}
+                >
+                  <AppIcon name="monitor" className="h-4 w-4" />
+                  {t('enterWorkspace')}
+                </Link>
+              ) : (
+                <Link
+                  href="/auth/signup"
+                  className={cn(buttonVariants({ size: 'lg' }), 'rounded-sm px-7 tracking-wide')}
+                >
+                  <AppIcon name="plus" className="h-4 w-4" />
+                  {t('getStarted')}
+                </Link>
+              )}
+              <Link
+                href="/workspace/asset-hub"
+                className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'rounded-sm px-7 tracking-wide')}
+              >
+                <AppIcon name="folderHeart" className="h-4 w-4" />
+                资产中心
+              </Link>
+            </div>
+
+            <div className="grid gap-3 pt-1 sm:grid-cols-3">
+              <div className="rounded-xl border border-border bg-card p-4">
+                <p className="font-mono text-[11px] tracking-[0.12em] text-tertiary">PIPELINE</p>
+                <p className="mt-2 text-[14px] font-medium text-foreground">Script → Storyboard → Video</p>
+              </div>
+              <div className="rounded-xl border border-border bg-card p-4">
+                <p className="font-mono text-[11px] tracking-[0.12em] text-tertiary">ASSETS</p>
+                <p className="mt-2 text-[14px] font-medium text-foreground">Character / Location / Voice</p>
+              </div>
+              <div className="rounded-xl border border-border bg-card p-4">
+                <p className="font-mono text-[11px] tracking-[0.12em] text-tertiary">THEME</p>
+                <p className="mt-2 text-[14px] font-medium text-foreground">Dark + Light / Persisted</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative animate-scale-in" style={{ animationDuration: '0.95s' }}>
+            <div className="absolute -left-8 -top-6 h-56 w-56 rounded-full bg-accent/10 blur-3xl" />
+            <div className="absolute -right-8 -bottom-8 h-52 w-52 rounded-full bg-accent/10 blur-3xl" />
+
+            <div className="glow-card relative rounded-xl border border-border bg-card p-5">
+              <div className="mb-4 flex items-center justify-between">
+                <div className="font-mono text-[12px] tracking-[0.14em] text-tertiary">WORKSPACE STATUS</div>
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-accent">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" /> ONLINE
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                <div className="rounded-lg border border-border bg-background/70 p-3">
+                  <p className="text-xs text-tertiary">ACTIVE PROJECT</p>
+                  <p className="mt-1 text-[14px] font-medium text-foreground">电影短片 · 第 12 集</p>
+                </div>
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="rounded-lg border border-border bg-background/70 p-3">
+                    <p className="text-[11px] text-tertiary">角色</p>
+                    <p className="mt-1 text-[15px] font-semibold text-foreground">18</p>
                   </div>
+                  <div className="rounded-lg border border-border bg-background/70 p-3">
+                    <p className="text-[11px] text-tertiary">场景</p>
+                    <p className="mt-1 text-[15px] font-semibold text-foreground">26</p>
+                  </div>
+                  <div className="rounded-lg border border-border bg-background/70 p-3">
+                    <p className="text-[11px] text-tertiary">音色</p>
+                    <p className="mt-1 text-[15px] font-semibold text-foreground">9</p>
+                  </div>
+                </div>
+                <div className="rounded-lg border border-border bg-background/70 p-3">
+                  <p className="text-xs text-tertiary">LATEST ACTION</p>
+                  <p className="mt-1 text-[14px] text-foreground">Storyboard 镜头与音色同步完成，等待视频批量生成。</p>
                 </div>
               </div>
             </div>

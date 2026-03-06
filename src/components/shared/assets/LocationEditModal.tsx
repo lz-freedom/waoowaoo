@@ -6,6 +6,9 @@ import { AppIcon } from '@/components/ui/icons'
 import { shouldShowError } from '@/lib/error-utils'
 import TaskStatusInline from '@/components/task/TaskStatusInline'
 import { resolveTaskPresentationState } from '@/lib/task/presentation'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
 import {
     useAiModifyLocationDescription,
     useAiModifyProjectLocationDescription,
@@ -215,19 +218,22 @@ export function LocationEditModal({
     }
 
     return (
-        <div className="fixed inset-0 bg-black/45 flex items-center justify-center z-50 p-4">
-            <div className="rounded-xl border border-border bg-card shadow-lg max-w-2xl w-full max-h-[80vh] flex flex-col">
-                <div className="p-6 space-y-4 overflow-y-auto flex-1">
-                    <div className="flex items-center justify-between">
-                        <h3 className="text-lg font-semibold text-foreground">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm">
+            <div className="flex max-h-[84vh] w-full max-w-2xl flex-col rounded-xl border border-border bg-card shadow-lg">
+                <div className="flex-1 space-y-4 overflow-y-auto p-6">
+                    <div className="flex items-center justify-between border-b border-border pb-3">
+                        <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+                            <AppIcon name="editSquare" className="h-5 w-5 text-accent" />
                             {t('modal.editLocation')} - {locationName}
                         </h3>
-                        <button
+                        <Button
                             onClick={onClose}
-                            className="inline-flex items-center justify-center border border-border bg-muted/50 hover:bg-muted w-9 h-9 rounded-full text-muted-foreground"
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8 rounded-full text-muted-foreground"
                         >
-                            <AppIcon name="close" className="w-6 h-6" />
-                        </button>
+                            <AppIcon name="close" className="w-5 h-5" />
+                        </Button>
                     </div>
 
                     <div className="space-y-2">
@@ -235,39 +241,41 @@ export function LocationEditModal({
                             {t('location.name')}
                         </label>
                         <div className="flex gap-2">
-                            <input
+                            <Input
                                 type="text"
                                 value={editingName}
                                 onChange={(e) => setEditingName(e.target.value)}
-                                className="w-full rounded-md border border-input bg-background flex-1 px-3 py-2"
+                                className="flex-1"
                                 placeholder={t('modal.namePlaceholder')}
                             />
                             {editingName !== locationName && (
-                                <button
+                                <Button
+                                    type="button"
                                     onClick={handleSaveName}
                                     disabled={updateAssetHubName.isPending || updateProjectName.isPending || !editingName.trim()}
-                                    className="inline-flex items-center justify-center bg-emerald-100 text-emerald-700 hover:bg-emerald-200 px-3 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed text-sm whitespace-nowrap"
+                                    variant="secondary"
+                                    className="border-accent/35 text-accent"
                                 >
                                     {(updateAssetHubName.isPending || updateProjectName.isPending)
                                         ? t('smartImport.preview.saving')
                                         : t('modal.saveName')}
-                                </button>
+                                </Button>
                             )}
                         </div>
                     </div>
 
-                    <div className="space-y-2 rounded-xl border border-border bg-muted/30 p-4 rounded-lg border border-border">
+                    <div className="space-y-2 rounded-xl border border-border bg-muted/35 p-4">
                         <label className="block text-sm font-medium text-primary flex items-center gap-2">
                             <AppIcon name="bolt" className="w-4 h-4" />
                             {t('modal.smartModify')}
                         </label>
                         <div className="flex gap-2">
-                            <input
+                            <Input
                                 type="text"
                                 value={aiModifyInstruction}
                                 onChange={(e) => setAiModifyInstruction(e.target.value)}
                                 placeholder={t('modal.modifyPlaceholder')}
-                                className="w-full rounded-md border border-input bg-background flex-1 px-3 py-2"
+                                className="flex-1"
                                 disabled={isAiModifying}
                                 onKeyDown={(e) => {
                                     if (e.key === 'Enter' && !e.shiftKey) {
@@ -276,22 +284,24 @@ export function LocationEditModal({
                                     }
                                 }}
                             />
-                            <button
+                            <Button
+                                type="button"
                                 onClick={handleAiModify}
                                 disabled={isAiModifying || !aiModifyInstruction.trim()}
-                                className="inline-flex items-center justify-center bg-primary/10 text-primary hover:bg-primary/15 px-4 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 whitespace-nowrap"
+                                variant="outline"
+                                className="whitespace-nowrap"
                             >
                                 {isAiModifying ? (
-                                    <TaskStatusInline state={aiModifyingState} className="text-white [&>span]:text-white [&_svg]:text-white" />
+                                    <TaskStatusInline state={aiModifyingState} className="text-accent [&>span]:text-accent [&_svg]:text-accent" />
                                 ) : (
                                     <>
                                         <AppIcon name="bolt" className="w-4 h-4" />
                                         {t('modal.smartModify')}
                                     </>
                                 )}
-                            </button>
+                            </Button>
                         </div>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-xs text-secondary">
                             {t('modal.aiLocationTip')}
                         </p>
                     </div>
@@ -300,46 +310,54 @@ export function LocationEditModal({
                         <label className="block text-sm font-medium text-foreground block">
                             {t('location.description')}
                         </label>
-                        <textarea
+                        <Textarea
                             value={editingDescription}
                             onChange={(e) => setEditingDescription(e.target.value)}
-                            className="w-full rounded-md border border-input bg-background w-full h-48 px-3 py-2 resize-none"
+                            className="h-48 resize-none"
                             placeholder={t('modal.descPlaceholder')}
                             disabled={isAiModifying}
                         />
                     </div>
                 </div>
 
-                <div className="flex gap-3 justify-end p-4 border-t border-border bg-muted/40 rounded-b-lg flex-shrink-0">
-                    <button
+                <div className="flex flex-shrink-0 justify-end gap-3 border-t border-border bg-muted/40 p-4">
+                    <Button
                         onClick={onClose}
-                        className="inline-flex items-center justify-center border border-input bg-background hover:bg-accent hover:text-accent-foreground px-4 py-2 rounded-lg"
+                        variant="outline"
                         disabled={isSaving}
                     >
                         {t('common.cancel')}
-                    </button>
-                    <button
+                    </Button>
+                    <Button
+                        type="button"
                         onClick={handleSaveOnly}
                         disabled={isSaving || !editingDescription.trim()}
-                        className="inline-flex items-center justify-center bg-primary/10 text-primary hover:bg-primary/15 px-4 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                        variant="secondary"
+                        className="border-accent/35 text-accent"
                     >
                         {isSaving ? (
-                            <TaskStatusInline state={savingState} className="text-white [&>span]:text-white [&_svg]:text-white" />
+                            <TaskStatusInline state={savingState} className="text-accent [&>span]:text-accent [&_svg]:text-accent" />
                         ) : (
-                            t('modal.saveOnly')
+                            <>
+                                <AppIcon name="check" className="h-4 w-4" />
+                                {t('modal.saveOnly')}
+                            </>
                         )}
-                    </button>
-                    <button
+                    </Button>
+                    <Button
+                        type="button"
                         onClick={handleSaveAndGenerate}
                         disabled={isSaving || isTaskRunning || !editingDescription.trim()}
-                        className="inline-flex items-center justify-center bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                     >
                         {isTaskRunning ? (
                             <TaskStatusInline state={taskRunningState} className="text-white [&>span]:text-white [&_svg]:text-white" />
                         ) : (
-                            t('modal.saveAndGenerate')
+                            <>
+                                <AppIcon name="sparklesAlt" className="h-4 w-4" />
+                                {t('modal.saveAndGenerate')}
+                            </>
                         )}
-                    </button>
+                    </Button>
                 </div>
             </div>
         </div>

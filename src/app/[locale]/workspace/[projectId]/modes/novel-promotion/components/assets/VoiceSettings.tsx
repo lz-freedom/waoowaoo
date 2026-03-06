@@ -142,7 +142,7 @@ export default function VoiceSettings({
                 <button
                     onClick={() => voiceFileInputRef.current?.click()}
                     disabled={uploadVoice.isPending}
-                    className="flex-1 min-w-[80px] px-2 py-1.5 bg-card border border-border rounded-lg text-xs text-muted-foreground font-medium hover:border-emerald-300 hover:bg-emerald-100 hover:text-emerald-700 transition-all relative group whitespace-nowrap"
+                    className="flex-1 min-w-[80px] px-2 py-1.5 bg-card border border-border rounded-lg text-xs text-muted-foreground font-medium hover:border-accent/[0.35] hover:bg-accent/[0.12] hover:text-accent transition-all relative group whitespace-nowrap"
                 >
                     <div className="flex items-center justify-center gap-1">
                         {hasCustomVoice && <div className="w-1.5 h-1.5 bg-emerald-700 rounded-full flex-shrink-0"></div>}

@@ -6,6 +6,7 @@ import { useSession, signOut } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import Navbar from '@/components/Navbar'
+import ThemeToggle from '@/components/ThemeToggle'
 import ApiConfigTab from './components/ApiConfigTab'
 import { AppIcon, iconRegistry, type LucideIcon } from '@/components/ui/icons'
 import { Button } from '@/components/ui/button'
@@ -98,13 +99,13 @@ interface ProjectDetails {
 
 // 类型对应的颜色
 const TYPE_COLORS: Record<string, { bg: string, text: string, border: string }> = {
-  image: { bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200' },
-  video: { bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-200' },
-  text: { bg: 'bg-slate-50', text: 'text-slate-700', border: 'border-slate-200' },
-  tts: { bg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-200' },
-  voice: { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200' },
-  voice_design: { bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200' },
-  lip_sync: { bg: 'bg-pink-50', text: 'text-pink-700', border: 'border-pink-200' },
+  image: { bg: 'bg-accent/[0.08]', text: 'text-accent', border: 'border-accent/[0.25]' },
+  video: { bg: 'bg-accent/[0.08]', text: 'text-accent', border: 'border-accent/[0.25]' },
+  text: { bg: 'bg-muted', text: 'text-foreground', border: 'border-border' },
+  tts: { bg: 'bg-muted', text: 'text-foreground', border: 'border-border' },
+  voice: { bg: 'bg-accent/[0.08]', text: 'text-accent', border: 'border-accent/[0.25]' },
+  voice_design: { bg: 'bg-amber-100', text: 'text-amber-700', border: 'border-amber-200' },
+  lip_sync: { bg: 'bg-muted', text: 'text-foreground', border: 'border-border' },
 }
 
 function formatDate(dateString: string): string {
@@ -315,34 +316,38 @@ export default function ProfilePage() {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <main className="w-full px-6 py-8">
-        <div className="flex gap-6 h-[calc(100vh-140px)]">
+      <main className="mx-auto w-full max-w-[1480px] px-4 py-6 sm:px-6 lg:px-8">
+        <div className="grid items-start gap-6 lg:grid-cols-[17.5rem_minmax(0,1fr)]">
 
           {/* 左侧侧边栏 */}
-          <div className="w-64 flex-shrink-0">
-            <Card className="h-full rounded-2xl p-5">
+          <aside className="lg:sticky lg:top-24">
+            <Card className="flex max-h-[calc(100vh-7.5rem)] flex-col overflow-y-auto p-5">
 
               {/* 用户信息 */}
               <div className="mb-6">
                 <div className="mb-4">
                   <h2 className="font-semibold text-foreground">{session.user?.name || t('user')}</h2>
-                  <p className="text-xs text-muted-foreground">{t('personalAccount')}</p>
+                  <p className="text-xs text-secondary">{t('personalAccount')}</p>
                 </div>
 
                 {/* 余额卡片 */}
-                <div className="rounded-2xl border border-border bg-muted/30 p-4">
-                  <div className="text-xs font-medium text-muted-foreground">{t('availableBalance')}</div>
+                <div className="rounded-xl border border-border bg-muted/45 p-4">
+                  <div className="text-xs font-medium text-secondary">{t('availableBalance')}</div>
                   <div className="mt-1 text-2xl font-bold text-foreground">{formatMoney(balance?.balance || 0, currency)}</div>
                   <div className="flex gap-4 mt-3 text-xs">
                     <div>
-                      <span className="text-muted-foreground">{t('frozen')}</span>
+                      <span className="text-secondary">{t('frozen')}</span>
                       <span className="ml-1 font-medium text-foreground">{formatMoney(balance?.frozenAmount || 0, currency)}</span>
                     </div>
                     <div>
-                      <span className="text-muted-foreground">{t('totalSpent')}</span>
+                      <span className="text-secondary">{t('totalSpent')}</span>
                       <span className="ml-1 font-medium text-foreground">{formatMoney(balance?.totalSpent || 0, currency)}</span>
                     </div>
                   </div>
+                </div>
+                <div className="mt-4 flex items-center justify-between rounded-xl border border-border bg-card px-3 py-2">
+                  <span className="font-mono text-[12px] tracking-wider text-secondary">{tc('theme.select')}</span>
+                  <ThemeToggle />
                 </div>
               </div>
 
@@ -351,7 +356,8 @@ export default function ProfilePage() {
                 <Button
                   onClick={() => setActiveSection('apiConfig')}
                   variant={activeSection === 'apiConfig' ? 'secondary' : 'ghost'}
-                  className="h-11 w-full justify-start gap-3 rounded-xl"
+                  size="lg"
+                  className="w-full justify-start gap-3 rounded-sm text-[14px]"
                 >
                   <AppIcon name="settingsHexAlt" className="w-5 h-5" />
                   <span className="font-medium">{t('apiConfig')}</span>
@@ -360,7 +366,8 @@ export default function ProfilePage() {
                 <Button
                   onClick={() => setActiveSection('billing')}
                   variant={activeSection === 'billing' ? 'secondary' : 'ghost'}
-                  className="h-11 w-full justify-start gap-3 rounded-xl"
+                  size="lg"
+                  className="w-full justify-start gap-3 rounded-sm text-[14px]"
                 >
                   <AppIcon name="receipt" className="w-5 h-5" />
                   <span className="font-medium">{t('billingRecords')}</span>
@@ -368,25 +375,28 @@ export default function ProfilePage() {
               </nav>
 
               {/* 退出登录 */}
-              <Button
-                onClick={() => signOut({ callbackUrl: '/' })}
-                variant="destructive"
-                className="mt-auto h-11 justify-start gap-2 rounded-xl text-sm"
-              >
-                <AppIcon name="logout" className="w-4 h-4" />
-                {t('logout')}
-              </Button>
+                <Button
+                  onClick={() => signOut({ callbackUrl: '/' })}
+                  variant="destructive"
+                  size="lg"
+                  className="mt-auto justify-start gap-2 rounded-sm text-[14px]"
+                >
+                  <AppIcon name="logout" className="w-4 h-4" />
+                  {t('logout')}
+                </Button>
             </Card>
-          </div>
+          </aside>
 
           {/* 右侧内容区 */}
-          <div className="flex-1 min-w-0">
-            <Card className="h-full rounded-2xl">
+          <div className="min-w-0">
+            <Card className="flex min-h-[calc(100vh-7.5rem)] flex-col overflow-hidden">
 
               {activeSection === 'apiConfig' ? (
-                <ApiConfigTab />
+                <div className="flex-1 min-h-0">
+                  <ApiConfigTab />
+                </div>
               ) : (
-                <>
+                <div className="flex min-h-0 flex-1 flex-col">
                   {/* 扣费记录标题栏 */}
                   <div className="flex items-center justify-between border-b border-border px-6 py-4">
                     <div className="flex flex-wrap items-center gap-3">
@@ -413,8 +423,8 @@ export default function ProfilePage() {
                               type="button"
                               onClick={() => { setBillingView('transactions'); setSelectedProject('all') }}
                               variant={activeTab === 'transactions' ? 'secondary' : 'ghost'}
-                              size="sm"
-                              className="h-8 px-3 text-sm"
+                              size="compact"
+                              className="px-3 text-[13px]"
                             >
                               {t('accountTransactions')}
                             </Button>
@@ -422,8 +432,8 @@ export default function ProfilePage() {
                               type="button"
                               onClick={() => { setBillingView('projects'); setSelectedProject('all') }}
                               variant={activeTab === 'projects' ? 'secondary' : 'ghost'}
-                              size="sm"
-                              className="h-8 px-3 text-sm"
+                              size="compact"
+                              className="px-3 text-[13px]"
                             >
                               {t('projectDetails')}
                             </Button>
@@ -440,8 +450,8 @@ export default function ProfilePage() {
                             type="button"
                             onClick={() => setProjectViewMode('summary')}
                             variant={projectViewMode === 'summary' ? 'secondary' : 'ghost'}
-                            size="sm"
-                            className="h-7 px-2 text-xs"
+                            size="compact"
+                            className="px-2 text-[12px]"
                           >
                             {t('summary')}
                           </Button>
@@ -449,15 +459,15 @@ export default function ProfilePage() {
                             type="button"
                             onClick={() => setProjectViewMode('records')}
                             variant={projectViewMode === 'records' ? 'secondary' : 'ghost'}
-                            size="sm"
-                            className="h-7 px-2 text-xs"
+                            size="compact"
+                            className="px-2 text-[12px]"
                           >
                             {t('transactions')}
                           </Button>
                         </div>
                         {projectViewMode === 'records' && (
                           <Select value={recordsFilter} onValueChange={setRecordsFilter}>
-                            <SelectTrigger className="h-8 w-[10rem] text-xs">
+                            <SelectTrigger controlSize="default" className="w-[10rem]">
                               <SelectValue placeholder={t('allTypes')} />
                             </SelectTrigger>
                             <SelectContent>
@@ -507,7 +517,7 @@ export default function ProfilePage() {
                                   value={txType}
                                   onValueChange={(value: 'all' | 'recharge' | 'consume') => { setTxType(value); setTxPage(1) }}
                                 >
-                                  <SelectTrigger className="h-10 w-full text-sm">
+                                  <SelectTrigger controlSize="large" className="w-full">
                                     <SelectValue placeholder={tb('all')} />
                                   </SelectTrigger>
                                   <SelectContent>
@@ -523,7 +533,8 @@ export default function ProfilePage() {
                                   type="date"
                                   value={txStartDate}
                                   onChange={(e) => { setTxStartDate(e.target.value); setTxPage(1) }}
-                                  className="h-10 w-full cursor-pointer text-sm"
+                                  controlSize="large"
+                                  className="w-full cursor-pointer"
                                 />
                               </div>
                               <div className="flex-1">
@@ -532,7 +543,8 @@ export default function ProfilePage() {
                                   type="date"
                                   value={txEndDate}
                                   onChange={(e) => { setTxEndDate(e.target.value); setTxPage(1) }}
-                                  className="h-10 w-full cursor-pointer text-sm"
+                                  controlSize="large"
+                                  className="w-full cursor-pointer"
                                 />
                               </div>
                               {(txType !== 'all' || txStartDate || txEndDate) && (
@@ -540,7 +552,8 @@ export default function ProfilePage() {
                                   type="button"
                                   onClick={() => { setTxType('all'); setTxStartDate(''); setTxEndDate(''); setTxPage(1) }}
                                   variant="secondary"
-                                  className="h-10 px-4 text-sm"
+                                  size="large"
+                                  className="px-4"
                                 >
                                   {tb('reset')}
                                 </Button>
@@ -740,12 +753,12 @@ export default function ProfilePage() {
                       <div className="flex h-full flex-col items-center justify-center text-muted-foreground"><p className="text-sm">{t('noDetails')}</p></div>
                     )}
                   </div>
-                </>
+                </div>
               )}
             </Card>
           </div>
         </div>
-      </main >
-    </div >
+      </main>
+    </div>
   )
 }

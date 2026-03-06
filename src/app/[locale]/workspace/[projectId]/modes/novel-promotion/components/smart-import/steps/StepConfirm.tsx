@@ -32,7 +32,7 @@ export default function StepConfirm({
           <p className="text-muted-foreground">
             {t('preview.episodeCount', { count: episodes.length })}，
             {t('preview.totalWords', { count: episodes.reduce((sum, ep) => sum + ep.wordCount, 0).toLocaleString() })}
-            <span className="text-emerald-700 ml-2">{t('preview.autoSaved')}</span>
+            <span className="text-accent ml-2">{t('preview.autoSaved')}</span>
           </p>
         </div>
         <div className="flex gap-3">

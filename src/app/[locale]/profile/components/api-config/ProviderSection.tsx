@@ -186,7 +186,7 @@ export function ProviderSection({
                   </Button>
                 </div>
                 {provider.apiKey && (
-                  <Badge variant="outline" className="border-emerald-200 bg-emerald-100 text-emerald-700">
+                  <Badge variant="outline" className="border-accent/[0.25] bg-accent/[0.12] text-accent">
                     <AppIcon name="checkDot" className="h-3 w-3" />
                   </Badge>
                 )}

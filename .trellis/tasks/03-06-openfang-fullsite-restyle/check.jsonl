@@ -1,0 +1,4 @@
+{"file": ".claude/commands/trellis/finish-work.md", "reason": "Finish work checklist"}
+{"file": ".claude/commands/trellis/check-frontend.md", "reason": "Frontend check spec"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "重构后组件一致性核查"}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "重构后类型安全核查"}

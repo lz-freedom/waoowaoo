@@ -192,15 +192,15 @@ export function AssetGrid({
     return (
         <div className="min-w-0 flex-1 space-y-4">
             <Card>
-                <CardContent className="flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="grid w-full grid-cols-2 gap-1 rounded-lg border border-border bg-muted p-1 sm:w-auto sm:grid-cols-4">
+                <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="grid w-full grid-cols-2 gap-1 rounded-lg border border-border bg-muted/50 p-1 sm:w-auto sm:grid-cols-4">
                         {tabs.map((tab) => (
                             <Button
                                 key={tab.id}
                                 onClick={() => setFilter(tab.id)}
                                 variant={filter === tab.id ? 'secondary' : 'ghost'}
-                                size="sm"
-                                className="h-8 justify-center px-3 text-xs"
+                                size="compact"
+                                className="h-8 justify-center px-3 text-[13px]"
                             >
                                 {tab.label}
                             </Button>
@@ -208,15 +208,15 @@ export function AssetGrid({
                     </div>
 
                     <div className="grid w-full grid-cols-1 gap-2 sm:w-auto sm:grid-cols-3">
-                        <Button onClick={onAddCharacter} className="h-9 justify-center gap-1.5 text-sm">
+                        <Button onClick={onAddCharacter} className="h-9 justify-center gap-1.5 text-[14px]">
                             <PlusIcon className="h-4 w-4" />
                             <span>{t('addCharacter')}</span>
                         </Button>
-                        <Button onClick={onAddLocation} className="h-9 justify-center gap-1.5 text-sm">
+                        <Button onClick={onAddLocation} className="h-9 justify-center gap-1.5 text-[14px]">
                             <PlusIcon className="h-4 w-4" />
                             <span>{t('addLocation')}</span>
                         </Button>
-                        <Button onClick={onAddVoice} variant="secondary" className="h-9 justify-center gap-1.5 text-sm">
+                        <Button onClick={onAddVoice} variant="secondary" className="h-9 justify-center gap-1.5 text-[14px]">
                             <PlusIcon className="h-4 w-4" />
                             <span>{t('addVoice')}</span>
                         </Button>
@@ -227,11 +227,11 @@ export function AssetGrid({
             {isEmpty ? (
                 <Card className="border-dashed">
                     <CardContent className="py-14 text-center">
-                        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-muted">
+                        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-border bg-muted">
                             <PlusIcon className="h-8 w-8 text-muted-foreground" />
                         </div>
-                        <p className="mb-2 text-sm text-foreground">{t('emptyState')}</p>
-                        <p className="text-xs text-muted-foreground">{t('emptyStateHint')}</p>
+                        <p className="mb-2 text-[14px] font-medium text-foreground">{t('emptyState')}</p>
+                        <p className="text-xs text-secondary">{t('emptyStateHint')}</p>
                     </CardContent>
                 </Card>
             ) : (
@@ -239,7 +239,7 @@ export function AssetGrid({
                     {(filter === 'all' || filter === 'character') && characters.length > 0 && (
                         <Card>
                             <CardHeader className="pb-2">
-                                <CardTitle className="flex items-center gap-2 text-sm">
+                                <CardTitle className="flex items-center gap-2 text-[14px]">
                                     {t('characters')}
                                     <Badge variant="secondary" className="h-5 px-1.5 text-[10px]">
                                         {characters.length}
@@ -268,7 +268,7 @@ export function AssetGrid({
                     {(filter === 'all' || filter === 'location') && locations.length > 0 && (
                         <Card>
                             <CardHeader className="pb-2">
-                                <CardTitle className="flex items-center gap-2 text-sm">
+                                <CardTitle className="flex items-center gap-2 text-[14px]">
                                     {t('locations')}
                                     <Badge variant="secondary" className="h-5 px-1.5 text-[10px]">
                                         {locations.length}
@@ -295,7 +295,7 @@ export function AssetGrid({
                     {(filter === 'all' || filter === 'voice') && voices.length > 0 && (
                         <Card>
                             <CardHeader className="pb-2">
-                                <CardTitle className="flex items-center gap-2 text-sm">
+                                <CardTitle className="flex items-center gap-2 text-[14px]">
                                     {t('voices')}
                                     <Badge variant="secondary" className="h-5 px-1.5 text-[10px]">
                                         {voices.length}

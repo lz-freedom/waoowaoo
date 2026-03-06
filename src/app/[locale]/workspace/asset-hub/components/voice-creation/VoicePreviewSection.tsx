@@ -1,5 +1,8 @@
 import TaskStatusInline from '@/components/task/TaskStatusInline'
 import { AppIcon } from '@/components/ui/icons'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
 import type { VoiceCreationRuntime } from './hooks/useVoiceCreation'
 
 interface VoicePreviewSectionProps {
@@ -50,58 +53,60 @@ export default function VoicePreviewSection({ runtime }: VoicePreviewSectionProp
       {mode === 'design' && (
         <>
           <div>
-            <div className="text-sm text-muted-foreground mb-2">{tv('selectStyle')}</div>
+            <div className="mb-2 text-sm text-secondary">{tv('selectStyle')}</div>
             <div className="flex flex-wrap gap-1.5">
               {VOICE_PRESET_KEYS.map((presetKey, idx) => {
                 const prompt = tv(`presetsPrompts.${presetKey}` as Parameters<typeof tv>[0])
                 return (
-                  <button
+                  <Button
                     key={idx}
+                    type="button"
                     onClick={() => setVoicePrompt(prompt)}
-                    className={`inline-flex items-center justify-center px-2.5 py-1 text-xs rounded-md border transition-all ${voicePrompt === prompt
-                      ? 'bg-primary/10 text-primary hover:bg-primary/15 border-primary/40'
-                      : 'border border-border bg-muted/50 hover:bg-muted text-muted-foreground border-border hover:border-primary/40'
-                      }`}
+                    variant={voicePrompt === prompt ? 'secondary' : 'ghost'}
+                    size="compact"
+                    className={`h-8 px-2.5 text-[13px] ${voicePrompt === prompt ? 'border-accent/40 text-accent' : ''}`}
                   >
                     {tv(`presets.${presetKey}` as Parameters<typeof tv>[0])}
-                  </button>
+                  </Button>
                 )
               })}
             </div>
           </div>
 
           <div>
-            <div className="text-sm text-muted-foreground mb-1">{tv('orCustomDescription')}</div>
-            <textarea
+            <div className="mb-1 text-sm text-secondary">{tv('orCustomDescription')}</div>
+            <Textarea
               value={voicePrompt}
               onChange={(e) => setVoicePrompt(e.target.value)}
               placeholder={tv('describePlaceholder')}
-              className="w-full rounded-md border border-input bg-background w-full px-3 py-2 text-sm resize-none"
+              className="min-h-[86px] resize-none"
               rows={2}
             />
           </div>
 
           <details className="text-sm">
-            <summary className="text-muted-foreground cursor-pointer hover:text-foreground">
+            <summary className="cursor-pointer text-secondary hover:text-foreground">
               {tv('editPreviewText')}
             </summary>
-            <input
+            <Input
               type="text"
               value={previewText}
               onChange={(e) => setPreviewText(e.target.value)}
               placeholder={tv('defaultPreviewText')}
-              className="w-full rounded-md border border-input bg-background w-full mt-2 px-3 py-2 text-sm"
+              className="mt-2 w-full"
             />
           </details>
 
           {generatedVoices.length === 0 && !isVoiceCreationSubmitting && (
-            <button
+            <Button
+              type="button"
               onClick={handleGenerate}
               disabled={!voicePrompt.trim()}
-              className="inline-flex items-center justify-center bg-primary text-primary-foreground hover:bg-primary/90 w-full py-2.5 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed text-sm font-medium"
+              className="w-full"
             >
+              <AppIcon name="sparklesAlt" className="h-4 w-4" />
               {tv('generate3Schemes')}
-            </button>
+            </Button>
           )}
 
           {isVoiceCreationSubmitting && (
@@ -115,53 +120,59 @@ export default function VoicePreviewSection({ runtime }: VoicePreviewSectionProp
 
           {generatedVoices.length > 0 && (
             <div className="space-y-3">
-              <div className="text-sm text-muted-foreground">{tv('selectScheme')}</div>
+              <div className="text-sm text-secondary">{tv('selectScheme')}</div>
               <div className="grid grid-cols-3 gap-2">
                 {generatedVoices.map((voice, idx) => (
                   <div
                     key={idx}
                     onClick={() => setSelectedIndex(idx)}
-                    className={`relative p-3 rounded-lg border-2 cursor-pointer transition-all text-center ${selectedIndex === idx
-                      ? 'border-primary/40 bg-primary/10'
+                    className={`relative cursor-pointer rounded-lg border-2 p-3 text-center transition-all ${selectedIndex === idx
+                      ? 'border-accent/45 bg-accent/[0.1]'
                       : 'border-border hover:border-primary/40'
                       }`}
                   >
                     <div className="text-sm font-medium text-foreground mb-2">{tv('schemeN', { n: idx + 1 })}</div>
-                    <button
+                    <Button
+                      type="button"
                       onClick={(e) => {
                         e.stopPropagation()
                         handlePlayVoice(idx)
                       }}
-                      className={`w-10 h-10 mx-auto rounded-full inline-flex items-center justify-center flex items-center justify-center transition-all ${playingIndex === idx
-                        ? 'bg-primary/10 text-primary hover:bg-primary/15 animate-pulse'
-                        : 'border border-input bg-background hover:bg-accent hover:text-accent-foreground text-muted-foreground'
-                        }`}
+                      variant={playingIndex === idx ? 'secondary' : 'outline'}
+                      size="icon"
+                      className={`mx-auto h-10 w-10 rounded-full ${playingIndex === idx ? 'animate-pulse border-accent/45 text-accent' : 'text-secondary'}`}
                     >
                       {playingIndex === idx ? (
                         <AppIcon name="pause" className="w-4 h-4" />
                       ) : (
                         <AppIcon name="play" className="w-4 h-4" />
                       )}
-                    </button>
+                    </Button>
                   </div>
                 ))}
               </div>
 
               <div className="flex gap-2 pt-2">
-                <button
+                <Button
+                  type="button"
                   onClick={handleGenerate}
                   disabled={isVoiceCreationSubmitting}
-                  className="inline-flex items-center justify-center border border-input bg-background hover:bg-accent hover:text-accent-foreground flex-1 py-2 rounded-lg text-sm"
+                  variant="outline"
+                  className="flex-1"
                 >
+                  <AppIcon name="refresh" className="h-4 w-4" />
                   {tv('regenerate')}
-                </button>
-                <button
+                </Button>
+                <Button
+                  type="button"
                   onClick={handleSaveDesigned}
                   disabled={selectedIndex === null || isSaving || !voiceName.trim()}
-                  className="inline-flex items-center justify-center bg-emerald-100 text-emerald-700 hover:bg-emerald-200 flex-1 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed text-sm font-medium"
+                  variant="secondary"
+                  className="flex-1 border-accent/35 text-accent"
                 >
+                  <AppIcon name="plus" className="h-4 w-4" />
                   {isSaving ? tHub('modal.adding') : tHub('save')}
-                </button>
+                </Button>
               </div>
             </div>
           )}
@@ -176,13 +187,13 @@ export default function VoicePreviewSection({ runtime }: VoicePreviewSectionProp
               onDragOver={handleDragOver}
               onDragLeave={handleDragLeave}
               onDrop={handleDrop}
-              className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all ${isDragging
-                ? 'border-primary/40 bg-primary/10'
-                : 'border-border hover:border-primary/40 hover:bg-muted'
+              className={`cursor-pointer rounded-xl border-2 border-dashed p-8 text-center transition-all ${isDragging
+                ? 'border-accent/45 bg-accent/[0.1]'
+                : 'border-border hover:border-accent/40 hover:bg-muted'
                 }`}
             >
-              <div className="text-sm text-muted-foreground mb-2">{tvCreate('dropOrClick')}</div>
-              <div className="text-xs text-muted-foreground">{tvCreate('supportedFormats')}</div>
+              <div className="mb-2 text-sm text-secondary">{tvCreate('dropOrClick')}</div>
+              <div className="text-xs text-secondary">{tvCreate('supportedFormats')}</div>
               <input
                 ref={fileInputRef}
                 type="file"
@@ -195,44 +206,55 @@ export default function VoicePreviewSection({ runtime }: VoicePreviewSectionProp
               />
             </div>
           ) : (
-            <div className="rounded-xl border border-border bg-muted/30 border border-border rounded-xl p-4">
+            <div className="rounded-xl border border-border bg-muted/30 p-4">
               <div className="text-sm font-medium text-foreground truncate">{uploadFile.name}</div>
-              <button
+              <Button
+                type="button"
                 onClick={() => {
                   setUploadFile(null)
                   if (uploadPreviewUrl) URL.revokeObjectURL(uploadPreviewUrl)
                   setUploadPreviewUrl(null)
                 }}
-                className="inline-flex items-center justify-center border border-border bg-muted/50 hover:bg-muted p-1 mt-2"
+                variant="ghost"
+                size="icon"
+                className="mt-2 h-7 w-7"
               >
-                ×
-              </button>
+                <AppIcon name="close" className="h-4 w-4" />
+              </Button>
               {uploadPreviewUrl && (
-                <button
+                <Button
+                  type="button"
                   onClick={handlePlayUpload}
-                  className="inline-flex items-center justify-center bg-primary/10 text-primary hover:bg-primary/15 w-full py-2 rounded-lg text-sm font-medium mt-2"
+                  variant="outline"
+                  className="mt-2 w-full"
                 >
+                  <AppIcon name="play" className="h-4 w-4" />
                   {tvCreate('previewAudio')}
-                </button>
+                </Button>
               )}
             </div>
           )}
 
           {uploadFile && (
-            <button
+            <Button
+              type="button"
               onClick={handleSaveUploaded}
               disabled={isUploading || !voiceName.trim()}
-              className="inline-flex items-center justify-center bg-emerald-100 text-emerald-700 hover:bg-emerald-200 w-full py-2.5 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed text-sm font-medium flex items-center justify-center gap-2"
+              variant="secondary"
+              className="w-full border-accent/35 text-accent"
             >
               {isUploading ? (
                 <TaskStatusInline
                   state={uploadSubmittingState}
-                  className="text-white [&>span]:text-white [&_svg]:text-white"
+                  className="text-accent [&>span]:text-accent [&_svg]:text-accent"
                 />
               ) : (
-                tHub('save')
+                <>
+                  <AppIcon name="plus" className="h-4 w-4" />
+                  {tHub('save')}
+                </>
               )}
-            </button>
+            </Button>
           )}
         </>
       )}

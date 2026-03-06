@@ -38,7 +38,7 @@ export default function AIDataModalPreviewPane({
           {t('common.copy')}
         </button>
       </div>
-      <pre className="text-xs text-emerald-700 font-mono whitespace-pre-wrap break-all">
+      <pre className="text-xs text-accent font-mono whitespace-pre-wrap break-all">
         {JSON.stringify(previewJson, null, 2)}
       </pre>
     </div>

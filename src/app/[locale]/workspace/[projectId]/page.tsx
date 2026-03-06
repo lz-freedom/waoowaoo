@@ -295,7 +295,7 @@ export default function ProjectDetailPage() {
           {isGlobalAssetsView && project.novelPromotionData ? (
             // 全局资产视图（确保数据准备好）
             <div>
-              <h1 className="mb-6 text-2xl font-bold text-foreground">{t('globalAssets')}</h1>
+              <h1 className="mb-6 font-mono text-2xl font-semibold tracking-tight text-foreground">{t('globalAssets')}</h1>
               <NovelPromotionWorkspace
                 project={project}
                 projectId={projectId}

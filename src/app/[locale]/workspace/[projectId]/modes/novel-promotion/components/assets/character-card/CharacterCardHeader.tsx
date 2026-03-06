@@ -30,7 +30,7 @@ export default function CharacterCardHeader(props: CharacterCardHeaderProps) {
             <span className="text-sm font-semibold text-foreground">{props.characterName}</span>
             <span className="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded">{props.changeReason}</span>
             {props.isPrimaryAppearance ? (
-              <span className="text-xs text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">{t('character.primary')}</span>
+              <span className="text-xs text-accent bg-accent/[0.12] px-2 py-0.5 rounded">{t('character.primary')}</span>
             ) : (
               <span className="text-xs text-primary bg-primary/10 px-2 py-0.5 rounded">{t('character.secondary')}</span>
             )}

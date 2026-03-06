@@ -318,7 +318,7 @@ export default function CharacterCard({
           {uploadImage.isPending ? (
             <TaskStatusInline state={uploadPendingState} className="[&_span]:sr-only [&_svg]:text-current" />
           ) : (
-            <AppIcon name="upload" className="w-4 h-4 text-emerald-700" />
+            <AppIcon name="upload" className="w-4 h-4 text-accent" />
           )}
         </button>
       )}

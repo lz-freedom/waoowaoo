@@ -57,6 +57,13 @@
     "operationFailed": "Operation failed",
     "pleaseRetry": "Please retry",
     "recommended": "Recommended",
+    "theme": {
+        "select": "Theme mode",
+        "dark": "Dark",
+        "light": "Light",
+        "switchToDark": "Switch to dark theme",
+        "switchToLight": "Switch to light theme"
+    },
     "language": {
         "select": "Select language",
         "zh": "Chinese",

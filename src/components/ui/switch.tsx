@@ -30,7 +30,7 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
           'inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border px-0.5 shadow-inner transition-colors',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
           'disabled:cursor-not-allowed disabled:opacity-50',
-          checked ? 'border-primary bg-primary' : 'border-zinc-400 bg-zinc-300',
+          checked ? 'border-accent bg-accent' : 'border-border bg-[color:var(--bg-hover)]',
           className,
         )}
         {...props}
@@ -38,7 +38,7 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
         <span
           data-state={dataState}
           className={cn(
-            'pointer-events-none block h-5 w-5 rounded-full border border-zinc-200 bg-zinc-50 shadow-sm transition-transform',
+            'pointer-events-none block h-5 w-5 rounded-full border border-border bg-background shadow-sm transition-transform',
             checked ? 'translate-x-5' : 'translate-x-0',
           )}
         />

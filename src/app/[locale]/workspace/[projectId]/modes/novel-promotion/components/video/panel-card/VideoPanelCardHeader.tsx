@@ -93,7 +93,7 @@ export default function VideoPanelCardHeader({ runtime }: VideoPanelCardHeaderPr
               onMouseLeave={() => setShowTooltip(false)}
               className={`flex h-8 w-8 items-center justify-center rounded-full shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${layout.isLinked
                 ? 'bg-primary text-primary-foreground shadow-[0_0_12px_rgba(30,41,59,0.35)]'
-                : 'bg-card text-muted-foreground hover:bg-blue-100 hover:text-blue-700'
+                : 'bg-card text-muted-foreground hover:bg-accent/[0.1] hover:text-accent'
                 }`}
             >
               <AppIcon name="unplug" size={16} />

@@ -64,7 +64,7 @@ export default function VideoToolbar({
               <span className="ml-2 animate-pulse text-primary">({t('toolbar.generatingShots', { count: runningCount })})</span>
             )}
             {videosWithUrl > 0 && (
-              <span className="ml-2 text-emerald-700">({t('toolbar.completedShots', { count: videosWithUrl })})</span>
+              <span className="ml-2 text-accent">({t('toolbar.completedShots', { count: videosWithUrl })})</span>
             )}
             {failedCount > 0 && (
               <span className="ml-2 text-destructive">({t('toolbar.failedShots', { count: failedCount })})</span>

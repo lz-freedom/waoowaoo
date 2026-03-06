@@ -278,55 +278,56 @@ export default function WorkspacePage() {
       <Navbar />
 
       {/* Main Content */}
-      <main className="w-full px-4 py-8 sm:px-6 lg:px-10">
-        <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="mb-2 text-3xl font-bold text-foreground">{t('title')}</h1>
-            <p className="text-muted-foreground">{t('subtitle')}</p>
-          </div>
+      <main className="mx-auto w-full max-w-[1480px] px-4 py-7 sm:px-6 lg:px-8">
+        <div className="mb-6 rounded-xl border border-border bg-card p-5">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <h1 className="mb-2 font-mono text-3xl font-semibold tracking-tight text-foreground">{t('title')}</h1>
+              <p className="text-[14px] text-secondary">{t('subtitle')}</p>
+            </div>
 
-          {/* 搜索框 */}
-          <div className="flex w-full flex-wrap gap-2 sm:w-auto sm:flex-nowrap">
-            <Input
-              type="text"
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-              placeholder={t('searchPlaceholder')}
-              className="w-full sm:w-64"
-            />
-            <Button
-              onClick={handleSearch}
-            >
-              {t('searchButton')}
-            </Button>
-            {searchQuery && (
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setSearchInput('')
-                  setSearchQuery('')
-                  setPagination(prev => ({ ...prev, page: 1 }))
-                }}
-              >
-                {t('clearButton')}
+            <div className="flex w-full flex-wrap items-center gap-2 lg:w-auto lg:flex-nowrap">
+              <Input
+                type="text"
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+                placeholder={t('searchPlaceholder')}
+                className="w-full lg:w-72"
+              />
+              <Button onClick={handleSearch} className="min-w-[6.25rem]">
+                <AppIcon name="search" className="h-4 w-4" />
+                {t('searchButton')}
               </Button>
-            )}
+              {searchQuery && (
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setSearchInput('')
+                    setSearchQuery('')
+                    setPagination(prev => ({ ...prev, page: 1 }))
+                  }}
+                >
+                  <AppIcon name="close" className="h-4 w-4" />
+                  {t('clearButton')}
+                </Button>
+              )}
+            </div>
           </div>
         </div>
 
         {/* Projects Grid */}
-        <div className="grid justify-start gap-6 [grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),20rem))]">
+        <div className="grid justify-start gap-5 [grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr))]">
           {/* New Project Card */}
           <Card
             onClick={() => setShowCreateModal(true)}
-            className="group flex cursor-pointer items-center justify-center border-dashed bg-gradient-to-br from-blue-500/5 via-cyan-500/5 to-blue-600/5 p-6 transition-all duration-300 hover:border-primary/40 hover:from-blue-500/10 hover:via-cyan-500/10 hover:to-blue-600/10"
+            className="group flex min-h-[14.5rem] cursor-pointer items-center justify-center border-dashed bg-accent/[0.05] p-6 transition-all duration-300 hover:border-primary/40 hover:bg-accent/[0.1]"
           >
             <CardContent className="flex flex-col items-center gap-3 p-0">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 shadow-lg shadow-blue-500/20 transition-all duration-300 group-hover:scale-110 group-hover:shadow-blue-500/40">
-                <AppIcon name="plus" className="h-6 w-6 text-white" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-sm border border-accent/35 bg-accent/15 text-accent transition-all duration-300 group-hover:scale-105 group-hover:border-accent/50">
+                <AppIcon name="plus" className="h-6 w-6" />
               </div>
-              <span className="text-sm font-medium text-muted-foreground transition-colors group-hover:text-foreground">{t('newProject')}</span>
+              <span className="text-[14px] font-medium text-secondary transition-colors group-hover:text-foreground">{t('newProject')}</span>
             </CardContent>
           </Card>
 
@@ -347,10 +348,10 @@ export default function WorkspacePage() {
               <Link
                 key={project.id}
                 href={`/workspace/${project.id}`}
-                className="group relative block overflow-hidden rounded-xl border bg-card transition-all duration-300 hover:border-primary/40 hover:shadow-md"
+                className="group relative block min-h-[14.5rem] overflow-hidden rounded-xl border bg-card transition-all duration-300 hover:border-primary/40 hover:shadow-md"
               >
                 {/* 悬停光效 */}
-                <div className="absolute inset-0 rounded-[inherit] bg-gradient-to-br from-blue-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                <div className="absolute inset-0 rounded-[inherit] bg-accent/[0.05] opacity-0 transition-opacity duration-500 pointer-events-none group-hover:opacity-100" />
 
                 <div className="p-5 relative z-10">
                   {/* 操作按钮 */}
@@ -389,7 +390,7 @@ export default function WorkspacePage() {
                   </div>
 
                   {/* 标题 */}
-                  <h3 className="mb-2 line-clamp-2 pr-20 text-lg font-bold text-foreground transition-colors group-hover:text-primary">
+                  <h3 className="mb-2 line-clamp-2 pr-20 text-[18px] font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary">
                     {project.name}
                   </h3>
 
@@ -397,7 +398,7 @@ export default function WorkspacePage() {
                   {(project.description || project.stats?.firstEpisodePreview) && (
                     <div className="flex items-start gap-2 mb-4">
                       <AppIcon name="fileText" className="mt-0.5 h-4 w-4 flex-shrink-0 text-muted-foreground" />
-                      <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                      <p className="line-clamp-2 text-[13px] leading-relaxed text-secondary">
                         {project.description || project.stats?.firstEpisodePreview}
                       </p>
                     </div>
@@ -409,7 +410,7 @@ export default function WorkspacePage() {
                       {/* 共享渐变定义 */}
                       <IconGradientDefs className="w-0 h-0 absolute" aria-hidden="true" />
                       <AppIcon name="statsBarGradient" className="w-4 h-4 flex-shrink-0" />
-                      <div className="flex items-center gap-3 text-sm font-semibold bg-gradient-to-r from-blue-500 to-cyan-500 bg-clip-text text-transparent">
+                      <div className="brand-gradient-text flex items-center gap-3 text-sm font-semibold">
                         {project.stats.episodes > 0 && (
                           <span className="flex items-center gap-1" title={t('statsEpisodes')}>
                             <AppIcon name="statsEpisodeGradient" className="w-3.5 h-3.5" />
@@ -431,14 +432,14 @@ export default function WorkspacePage() {
                       </div>
                     </div>
                   ) : (
-                    <div className="flex items-center gap-2.5 mb-3">
+                    <div className="mb-3 flex items-center gap-2.5">
                       <AppIcon name="statsBar" className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
-                      <span className="text-xs text-muted-foreground">{t('noContent')}</span>
+                      <span className="text-xs text-secondary">{t('noContent')}</span>
                     </div>
                   )}
 
                   {/* 底部信息 */}
-                  <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                  <div className="flex items-center justify-between text-[11px] text-secondary">
                     <div className="flex items-center gap-1">
                       <AppIcon name="clock" className="h-3 w-3" />
                       {formatDate(project.updatedAt)}
@@ -457,21 +458,22 @@ export default function WorkspacePage() {
 
         {/* Empty State */}
         {!loading && projects.length === 0 && (
-          <div className="text-center py-12">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-xl bg-muted">
+          <div className="rounded-xl border border-dashed border-border bg-card py-14 text-center">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-xl border border-border bg-muted">
               <AppIcon name="folderCards" className="h-8 w-8 text-muted-foreground" />
             </div>
             <h3 className="mb-2 text-lg font-medium text-foreground">
               {searchQuery ? t('noResults') : t('noProjects')}
             </h3>
-            <p className="mb-6 text-muted-foreground">
+            <p className="mb-6 text-secondary">
               {searchQuery ? t('noResultsDesc') : t('noProjectsDesc')}
             </p>
             {!searchQuery && (
               <Button
                 onClick={() => setShowCreateModal(true)}
-                className="px-6 py-3"
+                className="px-6"
               >
+                <AppIcon name="plus" className="h-4 w-4" />
                 {t('newProject')}
               </Button>
             )}

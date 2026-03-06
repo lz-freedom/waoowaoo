@@ -48,15 +48,16 @@ export function FolderSidebar({
 
     return (
         <Card className="h-fit xl:sticky xl:top-24">
-            <CardHeader className="pb-3">
+            <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm">{t('folders')}</CardTitle>
+                    <CardTitle className="text-[14px]">{t('folders')}</CardTitle>
                     <Button
                         onClick={onCreateFolder}
-                        size="icon"
-                        className="h-7 w-7"
+                        size="compact"
+                        className="h-8 px-2.5"
                         title={t('newFolder')}
                     >
+                        <span className="sr-only">{t('newFolder')}</span>
                         <PlusIcon className="h-4 w-4" />
                     </Button>
                 </div>
@@ -66,7 +67,7 @@ export function FolderSidebar({
                 <Button
                     onClick={() => onSelectFolder(null)}
                     variant={selectedFolderId === null ? 'secondary' : 'ghost'}
-                    className="h-9 w-full justify-start gap-2 px-3 text-sm"
+                    className="h-9 w-full justify-start gap-2 px-3 text-[13px]"
                 >
                     <FolderIcon className="h-4 w-4" />
                     <span className="truncate">{t('allAssets')}</span>
@@ -78,12 +79,12 @@ export function FolderSidebar({
                     return (
                         <div
                             key={folder.id}
-                            className={`group flex items-center gap-1 rounded-md pr-1 ${selected ? 'bg-secondary' : 'hover:bg-accent/60'}`}
+                            className={`group flex items-center gap-1 rounded-sm pr-1 ${selected ? 'border border-border bg-muted/40' : 'hover:bg-muted/35'}`}
                         >
                             <Button
                                 onClick={() => onSelectFolder(folder.id)}
                                 variant="ghost"
-                                className="h-9 flex-1 justify-start gap-2 px-3 text-sm"
+                                className="h-9 flex-1 justify-start gap-2 px-3 text-[13px]"
                             >
                                 <FolderIcon className="h-4 w-4 shrink-0" />
                                 <span className="truncate">{folder.name}</span>

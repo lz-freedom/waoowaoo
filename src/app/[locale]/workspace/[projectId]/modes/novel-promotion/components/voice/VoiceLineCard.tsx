@@ -73,7 +73,7 @@ export default function VoiceLineCard({
         >
             {/* 顶部：播放/生成区域 */}
             <div className={`h-14 flex items-center justify-center gap-3 ${line.audioUrl
-                ? 'bg-emerald-100/50'
+                ? 'bg-accent/[0.12]'
                 : 'bg-muted/50'
                 }`}>
                 {line.audioUrl ? (
@@ -224,7 +224,7 @@ export default function VoiceLineCard({
                     {line.speaker}
                 </span>
                 {hasVoice ? (
-                    <span className="text-xs text-emerald-700 font-medium">{t("lineCard.voiceConfigured")}</span>
+                    <span className="text-xs text-accent font-medium">{t("lineCard.voiceConfigured")}</span>
                 ) : (
                     <span className="text-xs text-amber-700 font-medium">{t("lineCard.needVoice")}</span>
                 )}

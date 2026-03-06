@@ -33,7 +33,7 @@ export function ApiConfigToolbar({
           </Badge>
         )}
         {saveStatus === 'saved' && (
-          <Badge className="flex items-center gap-1 bg-emerald-600 text-white hover:bg-emerald-600">
+          <Badge variant="status" className="flex items-center gap-1 border-accent/35 bg-accent/[0.12] text-accent">
             <AppIcon name="check" className="w-4 h-4" />
             {savedLabel}
           </Badge>

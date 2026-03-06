@@ -167,13 +167,13 @@ export default function SpeakerVoiceBindingDialog({
                 <div className="p-5">
                     <div className="text-center py-6">
                         <div className={`w-14 h-14 mx-auto rounded-full flex items-center justify-center mb-3 ${activeTab === 'select' ? 'bg-primary/10'
-                            : activeTab === 'upload' ? 'bg-emerald-100'
+                            : activeTab === 'upload' ? 'bg-accent/[0.12]'
                                 : 'bg-primary/10'
                             }`}>
                             <AppIcon
                                 name={activeTab === 'select' ? 'mic' : activeTab === 'upload' ? 'cloudUpload' : 'idea'}
                                 className={`w-6 h-6 ${activeTab === 'select' ? 'text-primary'
-                                    : activeTab === 'upload' ? 'text-emerald-700'
+                                    : activeTab === 'upload' ? 'text-accent'
                                         : 'text-primary'
                                     }`}
                             />

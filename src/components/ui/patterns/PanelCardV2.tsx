@@ -83,8 +83,8 @@ export default function PanelCardV2({
       tone === 'danger'
         ? 'bg-destructive/10 text-destructive border-destructive/20'
         : tone === 'info'
-          ? 'bg-sky-100 text-sky-700 border-sky-200'
-          : 'bg-secondary text-secondary-foreground border-border'
+          ? 'bg-accent/[0.08] text-accent border-accent/[0.25]'
+          : 'bg-muted/60 text-foreground border-border'
     return (
       <Badge variant="outline" className={className}>
         {content}

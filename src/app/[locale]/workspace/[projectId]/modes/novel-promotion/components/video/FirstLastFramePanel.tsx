@@ -94,7 +94,7 @@ export default function FirstLastFramePanel({
 
   return (
     <div className="mb-2 space-y-2">
-      <div className="rounded-lg border border-primary/30 bg-blue-50 p-2">
+      <div className="rounded-lg border border-primary/30 bg-accent/[0.08] p-2">
         <div className="mb-2 flex items-center gap-2 text-xs text-primary">
           <span>{t("firstLastFrame.title")}</span>
           <span>{t("firstLastFrame.range", { from: panelIndex + 1, to: panelIndex + 2 })}</span>

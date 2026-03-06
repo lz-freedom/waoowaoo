@@ -57,6 +57,13 @@
     "operationFailed": "操作失败",
     "pleaseRetry": "请重试",
     "recommended": "推荐",
+    "theme": {
+        "select": "主题模式",
+        "dark": "深色",
+        "light": "浅色",
+        "switchToDark": "切换到深色主题",
+        "switchToLight": "切换到浅色主题"
+    },
     "language": {
         "select": "选择语言",
         "zh": "中文",

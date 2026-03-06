@@ -43,7 +43,7 @@ export default function VideoPromptModal({
           <div className="space-y-1 rounded-lg bg-muted/50 p-3 text-sm">
             <div className="flex items-center gap-2">
               <span className="text-muted-foreground">{t('promptModal.shotType')}</span>
-              <span className="rounded bg-blue-100 px-2 py-0.5 text-blue-700">{panel.textPanel?.shot_type}</span>
+              <span className="rounded bg-accent/[0.1] px-2 py-0.5 text-accent">{panel.textPanel?.shot_type}</span>
               {panel.textPanel?.camera_move && (
                 <span className="rounded bg-amber-100 px-2 py-0.5 text-amber-700">{panel.textPanel.camera_move}</span>
               )}

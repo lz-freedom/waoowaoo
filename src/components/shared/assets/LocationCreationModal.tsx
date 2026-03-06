@@ -8,6 +8,9 @@ import { ART_STYLES } from '@/lib/constants'
 import { shouldShowError } from '@/lib/error-utils'
 import TaskStatusInline from '@/components/task/TaskStatusInline'
 import { resolveTaskPresentationState } from '@/lib/task/presentation'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
 import {
     useAiCreateProjectLocation,
     useAiDesignLocation,
@@ -182,22 +185,25 @@ export function LocationCreationModal({
 
     return (
         <div
-            className="fixed inset-0 bg-black/45 flex items-center justify-center z-50 p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm"
             onClick={handleBackdropClick}
         >
-            <div className="rounded-xl border border-border bg-card shadow-lg max-w-2xl w-full max-h-[85vh] flex flex-col">
-                <div className="p-6 overflow-y-auto flex-1">
+            <div className="flex max-h-[86vh] w-full max-w-2xl flex-col rounded-xl border border-border bg-card shadow-lg">
+                <div className="flex-1 overflow-y-auto p-6">
                     {/* 标题 */}
-                    <div className="flex items-center justify-between mb-6">
-                        <h3 className="text-lg font-semibold text-foreground">
+                    <div className="mb-5 flex items-center justify-between border-b border-border pb-3">
+                        <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+                            <AppIcon name="globe2" className="h-5 w-5 text-accent" />
                             {t('location.title')}
                         </h3>
-                        <button
+                        <Button
                             onClick={onClose}
-                            className="inline-flex items-center justify-center border border-border bg-muted/50 hover:bg-muted w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground"
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8 rounded-full text-muted-foreground"
                         >
                             <XMarkIcon className="w-5 h-5" />
-                        </button>
+                        </Button>
                     </div>
 
                     <div className="space-y-5">
@@ -206,12 +212,12 @@ export function LocationCreationModal({
                             <label className="block text-sm font-medium text-foreground block">
                                 {t('location.name')} <span className="text-destructive">*</span>
                             </label>
-                            <input
+                            <Input
                                 type="text"
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
                                 placeholder={t('location.namePlaceholder')}
-                                className="w-full rounded-md border border-input bg-background w-full px-3 py-2 text-sm"
+                                controlSize="default"
                             />
                         </div>
 
@@ -226,9 +232,9 @@ export function LocationCreationModal({
                                         key={style.value}
                                         type="button"
                                         onClick={() => setArtStyle(style.value)}
-                                        className={`inline-flex items-center justify-center px-3 py-2 rounded-lg text-sm border transition-all justify-start ${artStyle === style.value
-                                            ? 'bg-primary/10 text-primary hover:bg-primary/15 border-primary/40'
-                                            : 'border border-border bg-muted/50 hover:bg-muted border-border text-muted-foreground'
+                                        className={`inline-flex h-9 items-center justify-start gap-2 rounded-sm border px-3 text-[13px] transition-colors ${artStyle === style.value
+                                            ? 'border-accent/45 bg-accent/[0.12] text-accent'
+                                            : 'border-border bg-card text-secondary hover:border-accent/35 hover:bg-accent/[0.06] hover:text-foreground'
                                             }`}
                                     >
                                         <span>{style.preview}</span>
@@ -239,18 +245,18 @@ export function LocationCreationModal({
                         </div>
 
                         {/* AI 设计区域 */}
-                        <div className="rounded-xl border border-border bg-muted/30 rounded-xl p-4 space-y-3 border border-border">
-                            <div className="flex items-center gap-2 text-sm font-medium text-primary">
+                        <div className="space-y-3 rounded-xl border border-border bg-muted/35 p-4">
+                            <div className="flex items-center gap-2 text-sm font-medium text-foreground">
                                 <SparklesIcon className="w-4 h-4" />
                                 <span>{t('aiDesign.title')} {t('common.optional')}</span>
                             </div>
                             <div className="flex gap-2">
-                                <input
+                                <Input
                                     type="text"
                                     value={aiInstruction}
                                     onChange={(e) => setAiInstruction(e.target.value)}
                                     placeholder={t('aiDesign.placeholderLocation')}
-                                    className="w-full rounded-md border border-input bg-background flex-1 px-3 py-2 text-sm"
+                                    className="flex-1"
                                     disabled={isAiDesigning}
                                     onKeyDown={(e) => {
                                         if (e.key === 'Enter' && !e.shiftKey) {
@@ -259,22 +265,24 @@ export function LocationCreationModal({
                                         }
                                     }}
                                 />
-                                <button
+                                <Button
+                                    type="button"
                                     onClick={handleAiDesign}
                                     disabled={isAiDesigning || !aiInstruction.trim()}
-                                    className="inline-flex items-center justify-center bg-primary/10 text-primary hover:bg-primary/15 px-4 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 text-sm whitespace-nowrap"
+                                    variant="outline"
+                                    className="whitespace-nowrap"
                                 >
                                     {isAiDesigning ? (
-                                        <TaskStatusInline state={aiDesigningState} className="text-white [&>span]:text-white [&_svg]:text-white" />
+                                        <TaskStatusInline state={aiDesigningState} className="text-accent [&>span]:text-accent [&_svg]:text-accent" />
                                     ) : (
                                         <>
                                             <SparklesIcon className="w-4 h-4" />
                                             <span>{t('aiDesign.generate')}</span>
                                         </>
                                     )}
-                                </button>
+                                </Button>
                             </div>
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-xs text-secondary">
                                 {t('aiDesign.tip')}
                             </p>
                         </div>
@@ -284,11 +292,11 @@ export function LocationCreationModal({
                             <label className="block text-sm font-medium text-foreground block">
                                 {t('location.description')} <span className="text-destructive">*</span>
                             </label>
-                            <textarea
+                            <Textarea
                                 value={description}
                                 onChange={(e) => setDescription(e.target.value)}
                                 placeholder={t('location.descPlaceholder')}
-                                className="w-full rounded-md border border-input bg-background w-full h-36 px-3 py-2 text-sm resize-none"
+                                className="h-36 resize-none"
                                 disabled={isAiDesigning}
                             />
                         </div>
@@ -296,25 +304,28 @@ export function LocationCreationModal({
                 </div>
 
                 {/* 固定底部按钮区 */}
-                <div className="flex gap-3 justify-end p-4 border-t border-border bg-muted/40 rounded-b-xl flex-shrink-0">
-                    <button
+                <div className="flex flex-shrink-0 justify-end gap-3 border-t border-border bg-muted/40 p-4">
+                    <Button
                         onClick={onClose}
-                        className="inline-flex items-center justify-center border border-input bg-background hover:bg-accent hover:text-accent-foreground px-4 py-2 rounded-lg text-sm"
+                        variant="outline"
                         disabled={isSubmitting}
                     >
                         {t('common.cancel')}
-                    </button>
-                    <button
+                    </Button>
+                    <Button
+                        type="button"
                         onClick={handleSubmit}
                         disabled={isSubmitting || !name.trim() || !description.trim()}
-                        className="inline-flex items-center justify-center bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed text-sm flex items-center gap-2"
                     >
                         {isSubmitting ? (
                             <TaskStatusInline state={submittingState} className="text-white [&>span]:text-white [&_svg]:text-white" />
                         ) : (
-                            <span>{t('common.add')}</span>
+                            <>
+                                <AppIcon name="plus" className="h-4 w-4" />
+                                <span>{t('common.add')}</span>
+                            </>
                         )}
-                    </button>
+                    </Button>
                 </div>
             </div>
         </div>

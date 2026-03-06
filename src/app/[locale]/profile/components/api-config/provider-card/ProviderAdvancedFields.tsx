@@ -179,7 +179,8 @@ export function ProviderAdvancedFields({
                 state.setNewModel({ ...state.newModel, priceInput: event.target.value })
               }
               placeholder={t('pricingInputLabel')}
-              className="h-8 px-3 py-1.5 font-mono text-[12px]"
+              controlSize="compact"
+              className="font-mono"
             />
             <Input
               type="number"
@@ -190,7 +191,8 @@ export function ProviderAdvancedFields({
                 state.setNewModel({ ...state.newModel, priceOutput: event.target.value })
               }
               placeholder={t('pricingOutputLabel')}
-              className="h-8 px-3 py-1.5 font-mono text-[12px]"
+              controlSize="compact"
+              className="font-mono"
             />
             <span className="shrink-0 text-[11px] text-muted-foreground">¥/M tokens</span>
           </div>
@@ -209,7 +211,8 @@ export function ProviderAdvancedFields({
                 state.setNewModel({ ...state.newModel, basePrice: event.target.value })
               }
               placeholder={t('pricingBasePriceLabel')}
-              className="h-8 w-full px-3 py-1.5 font-mono text-[12px]"
+              controlSize="compact"
+              className="w-full font-mono"
             />
             <Textarea
               value={state.newModel.optionPricesJson ?? ''}
@@ -217,7 +220,7 @@ export function ProviderAdvancedFields({
                 state.setNewModel({ ...state.newModel, optionPricesJson: event.target.value })
               }
               placeholder={t('pricingOptionPricesPlaceholder')}
-              className="min-h-[84px] w-full resize-y px-3 py-2 font-mono text-[12px]"
+              className="min-h-[84px] w-full resize-y px-3 py-2 font-mono text-[13px]"
             />
           </div>
         )
@@ -265,7 +268,7 @@ export function ProviderAdvancedFields({
             size="sm"
             variant={currentType === type ? 'secondary' : 'ghost'}
             onClick={() => setActiveType(type)}
-            className="h-7 justify-center gap-1 text-[12px]"
+            className="h-7 justify-center gap-1 text-[13px]"
           >
             <TypeIcon type={type} className="h-3 w-3" />
             <span>{typeLabel(type, t)}</span>
@@ -275,19 +278,19 @@ export function ProviderAdvancedFields({
 
       {currentType && (
         <div className="flex items-center justify-between px-1">
-          <div className="flex items-center gap-2 text-[12px] font-semibold text-foreground">
+          <div className="flex items-center gap-2 text-[13px] font-semibold text-foreground">
             <TypeIcon type={currentType} className="h-3 w-3" />
             <span>{typeLabel(currentType, t)}</span>
-            <span className="rounded-full bg-secondary px-1.5 py-0.5 text-[11px] font-semibold text-secondary-foreground">
+            <Badge variant="count" className="shrink-0">
               {currentModels.length}
-            </span>
+            </Badge>
           </div>
           {shouldShowAddButton && (
             <Button
               onClick={() => state.setShowAddForm(currentType)}
               variant="secondary"
               size="sm"
-              className="h-7 px-2 text-[12px] font-medium"
+              className="h-7 px-2 text-[13px] font-medium"
             >
               <AppIcon name="plus" className="h-3.5 w-3.5" />
               {t('add')}
@@ -306,7 +309,7 @@ export function ProviderAdvancedFields({
                 state.setNewModel({ ...state.newModel, name: event.target.value })
               }
               placeholder={t('modelDisplayName')}
-              className="h-8 px-3 py-1.5 text-[12px]"
+              controlSize="compact"
               autoFocus
             />
             <Button onClick={state.handleCancelAdd} variant="ghost" size="icon" className="h-7 w-7">
@@ -321,17 +324,18 @@ export function ProviderAdvancedFields({
                 state.setNewModel({ ...state.newModel, modelId: event.target.value })
               }
               placeholder={t('modelActualId')}
-              className={`h-8 flex-1 px-3 py-1.5 font-mono text-[12px] ${currentType === 'video' && state.batchMode && provider.id === 'ark' ? 'rounded-r-none' : ''}`}
+              controlSize="compact"
+              className={`flex-1 font-mono ${currentType === 'video' && state.batchMode && provider.id === 'ark' ? 'rounded-r-none' : ''}`}
             />
             {currentType === 'video' && state.batchMode && provider.id === 'ark' && (
-              <span className="rounded-r-lg bg-muted px-2 py-1.5 font-mono text-[12px] text-muted-foreground">
+              <span className="rounded-r-lg bg-muted px-2 py-1.5 font-mono text-[13px] text-muted-foreground">
                 -batch
               </span>
             )}
             <Button
               onClick={() => state.handleAddModel(currentType)}
               size="sm"
-              className="h-8 px-3 py-1.5 text-[12px] font-medium"
+              className="h-8 px-3 py-1.5 text-[13px] font-medium"
             >
               {t('save')}
             </Button>
@@ -381,11 +385,11 @@ export function ProviderAdvancedFields({
     <div className="p-3">
       {state.showAddForm === null ? (
         <div className="text-center">
-          <p className="mb-3 text-[12px] text-muted-foreground">{t('noModelsForProvider')}</p>
+          <p className="mb-3 text-[13px] text-muted-foreground">{t('noModelsForProvider')}</p>
           <Button
             onClick={() => state.setShowAddForm(defaultAddType)}
             variant="secondary"
-            className="mx-auto h-8 px-3 py-1.5 text-[12px]"
+            className="mx-auto h-8 px-3 py-1.5 text-[13px]"
           >
             <AppIcon name="plus" className="h-3.5 w-3.5" />
             {t('addModel')}
@@ -401,7 +405,7 @@ export function ProviderAdvancedFields({
                 state.setNewModel({ ...state.newModel, name: event.target.value })
               }
               placeholder={t('modelDisplayName')}
-              className="h-8 px-3 py-1.5 text-[12px]"
+              controlSize="compact"
               autoFocus
             />
             <Button onClick={state.handleCancelAdd} variant="ghost" size="icon" className="h-7 w-7">
@@ -416,12 +420,13 @@ export function ProviderAdvancedFields({
                 state.setNewModel({ ...state.newModel, modelId: event.target.value })
               }
               placeholder={t('modelActualId')}
-              className="h-8 flex-1 px-3 py-1.5 font-mono text-[12px]"
+              controlSize="compact"
+              className="flex-1 font-mono"
             />
             <Button
               onClick={() => state.showAddForm && state.handleAddModel(state.showAddForm)}
               size="sm"
-              className="h-8 px-3 py-1.5 text-[12px] font-medium"
+              className="h-8 px-3 py-1.5 text-[13px] font-medium"
             >
               {t('save')}
             </Button>
@@ -466,7 +471,8 @@ function ModelRow({
               onChange={(event) =>
                 state.setEditModel({ ...state.editModel, name: event.target.value })
               }
-              className="h-8 w-full px-3 py-1.5 text-[12px]"
+              controlSize="compact"
+              className="w-full"
               placeholder={t('modelDisplayName')}
             />
             <Input
@@ -475,7 +481,8 @@ function ModelRow({
               onChange={(event) =>
                 state.setEditModel({ ...state.editModel, modelId: event.target.value })
               }
-              className="h-8 w-full px-3 py-1.5 font-mono text-[12px]"
+              controlSize="compact"
+              className="w-full font-mono"
               placeholder={t('modelActualId')}
             />
             <div className="text-xs text-muted-foreground">{priceText}</div>
@@ -505,11 +512,11 @@ function ModelRow({
         <>
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <div className="flex min-w-0 items-center gap-2">
-              <span className={`min-w-0 flex-1 truncate text-[12px] font-semibold ${model.enabled ? 'text-foreground' : 'text-muted-foreground'}`}>
+              <span className={`min-w-0 flex-1 truncate text-[13px] font-semibold ${model.enabled ? 'text-foreground' : 'text-muted-foreground'}`}>
                 {model.name}
               </span>
               {state.isDefaultModel(model) && model.enabled && (
-                <Badge variant="secondary" className="h-5 shrink-0 px-1.5 text-[10px] leading-none">
+                <Badge variant="tag" className="h-5 shrink-0 px-1.5 text-[10px] leading-none">
                   {t('default')}
                 </Badge>
               )}

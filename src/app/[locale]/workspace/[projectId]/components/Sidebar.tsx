@@ -186,7 +186,7 @@ export default function Sidebar({
                                         {projectName}
                                     </p>
                                 </div>
-                                <span className="rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground">
+                                <span className="rounded-full border border-border bg-muted px-2 py-0.5 text-xs text-foreground">
                                     {t('sidebar.episodeCount', { count: episodes.length })}
                                 </span>
                             </div>

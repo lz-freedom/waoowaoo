@@ -41,9 +41,9 @@ const REASONING_HEADER = '【思考过程】'
 const FINAL_HEADER = '【最终结果】'
 
 function statusClass(status: LLMStageViewStatus): string {
-  if (status === 'completed') return 'inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700'
+  if (status === 'completed') return 'inline-flex items-center rounded-full border border-accent/[0.25] bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-accent'
   if (status === 'failed') return 'inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-medium text-rose-700'
-  if (status === 'processing') return 'inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700'
+  if (status === 'processing') return 'inline-flex items-center rounded-full border border-accent/[0.25] bg-accent/[0.08] px-2 py-0.5 text-[11px] font-medium text-accent'
   if (status === 'queued') return 'inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700'
   return 'inline-flex items-center rounded-full border border-border bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground'
 }

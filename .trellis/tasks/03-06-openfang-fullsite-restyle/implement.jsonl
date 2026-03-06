@@ -1,0 +1,4 @@
+{"file": ".trellis/workflow.md", "reason": "Project workflow and conventions"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend development guide"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "UI 组件统一重构规范"}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "前端类型安全与禁止 any"}

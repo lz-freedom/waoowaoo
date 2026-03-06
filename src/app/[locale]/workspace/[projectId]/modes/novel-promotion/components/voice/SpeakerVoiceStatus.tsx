@@ -63,7 +63,7 @@ export default function SpeakerVoiceStatus({
                                     <div className="text-xs text-muted-foreground">{t("speakerVoice.linesCount", { count })}</div>
                                 </div>
                                 <span className={`text-xs px-2 py-1 rounded-full ${hasVoice
-                                    ? 'bg-emerald-100 text-emerald-700'
+                                    ? 'bg-accent/[0.12] text-accent'
                                     : 'bg-amber-100 text-amber-700'
                                     }`}>
                                     {hasVoice ? t("speakerVoice.configuredStatus") : t("speakerVoice.pendingStatus")}
@@ -110,7 +110,7 @@ export default function SpeakerVoiceStatus({
                                 <div className="font-semibold text-foreground truncate" title={speaker}>{speaker}</div>
                                 <div className="text-xs text-muted-foreground">{t("speakerVoice.linesCount", { count: speakerStats[speaker] })}</div>
                             </div>
-                            <span className={`text-xs px-2 py-1 rounded-full ${hasVoice ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
+                            <span className={`text-xs px-2 py-1 rounded-full ${hasVoice ? 'bg-accent/[0.12] text-accent' : 'bg-amber-100 text-amber-700'}`}>
                                 {hasVoice ? t("speakerVoice.configuredStatus") : t("speakerVoice.pendingStatus")}
                             </span>
                             {/* 无匹配角色时显示内联标记 */}

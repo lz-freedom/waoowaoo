@@ -5,6 +5,10 @@ import { useTranslations } from 'next-intl'
 import { ART_STYLES } from '@/lib/constants'
 import CharacterCreationPreview from './CharacterCreationPreview'
 import { AppIcon } from '@/components/ui/icons'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
 type Mode = 'asset-hub' | 'project'
 
@@ -57,6 +61,8 @@ const PhotoIcon = ({ className }: { className?: string }) => (
   <AppIcon name="image" className={className} />
 )
 
+const NONE_CHARACTER_VALUE = '__none__'
+
 export default function CharacterCreationForm({
   mode,
   createMode,
@@ -95,121 +101,111 @@ export default function CharacterCreationForm({
 
   return (
     <div className="space-y-5">
-      <div className="mb-5">
-        {(() => {
-          const tabs = ['description', 'reference'] as const
-          const activeIdx = tabs.indexOf(createMode)
-          return (
-            <div className="rounded-lg p-0.5" style={{ background: 'rgba(0,0,0,0.04)' }}>
-              <div className="relative grid gap-1" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
-                <div
-                  className="absolute bottom-0.5 top-0.5 rounded-md bg-white transition-transform duration-200"
-                  style={{
-                    boxShadow: '0 1px 4px rgba(0,0,0,0.15), 0 0 0 0.5px rgba(0,0,0,0.06)',
-                    width: 'calc(100% / 2)',
-                    transform: `translateX(${activeIdx * 100}%)`,
-                  }}
-                />
-                <button
-                  onClick={() => setCreateMode('description')}
-                  className={`relative z-[1] flex items-center justify-center gap-2 rounded-md py-2 px-4 text-sm font-medium transition-colors cursor-pointer ${createMode === 'description' ? 'text-foreground' : 'text-muted-foreground hover:text-muted-foreground'}`}
-                >
-                  <SparklesIcon className="w-4 h-4" />
-                  <span>{t('character.modeDescription')}</span>
-                </button>
-                <button
-                  onClick={() => setCreateMode('reference')}
-                  className={`relative z-[1] flex items-center justify-center gap-2 rounded-md py-2 px-4 text-sm font-medium transition-colors cursor-pointer ${createMode === 'reference' ? 'text-foreground' : 'text-muted-foreground hover:text-muted-foreground'}`}
-                >
-                  <PhotoIcon className="w-4 h-4" />
-                  <span>{t('character.modeReference')}</span>
-                </button>
-              </div>
-            </div>
-          )
-        })()}
+      <div className="rounded-lg border border-border bg-muted/40 p-1">
+        <div className="grid grid-cols-2 gap-1">
+          <Button
+            type="button"
+            onClick={() => setCreateMode('description')}
+            variant={createMode === 'description' ? 'secondary' : 'ghost'}
+            className="h-9 justify-center gap-2"
+          >
+            <SparklesIcon className="h-4 w-4" />
+            <span>{t('character.modeDescription')}</span>
+          </Button>
+          <Button
+            type="button"
+            onClick={() => setCreateMode('reference')}
+            variant={createMode === 'reference' ? 'secondary' : 'ghost'}
+            className="h-9 justify-center gap-2"
+          >
+            <PhotoIcon className="h-4 w-4" />
+            <span>{t('character.modeReference')}</span>
+          </Button>
+        </div>
       </div>
 
       {mode === 'project' && availableCharacters.length > 0 && (
-        <div className="flex items-start gap-3 p-3 rounded-xl border border-border bg-muted/30 rounded-lg border border-border">
+        <div className="flex items-start gap-3 rounded-xl border border-border bg-muted/35 p-3">
           <input
             type="checkbox"
             id="isSubAppearance"
             checked={isSubAppearance}
             onChange={(e) => setIsSubAppearance(e.target.checked)}
-            className="mt-0.5 w-4 h-4 rounded border-border text-primary"
+            className="mt-0.5 h-4 w-4 rounded border-border text-primary"
           />
-          <label htmlFor="isSubAppearance" className="flex-1 text-sm cursor-pointer">
+          <label htmlFor="isSubAppearance" className="flex-1 cursor-pointer text-sm">
             <span className="font-medium text-foreground">{t('character.isSubAppearance')}</span>
-            <p className="text-xs text-muted-foreground mt-0.5">{t('character.isSubAppearanceHint')}</p>
+            <p className="mt-0.5 text-xs text-secondary">{t('character.isSubAppearanceHint')}</p>
           </label>
         </div>
       )}
 
       {isSubAppearance && (
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-foreground block">
+          <label className="block text-sm font-medium text-foreground">
             {t('character.selectMainCharacter')} <span className="text-destructive">*</span>
           </label>
-          <select
-            value={selectedCharacterId}
-            onChange={(e) => setSelectedCharacterId(e.target.value)}
-            className="w-full rounded-md border border-input bg-background w-full px-3 py-2 text-sm"
+          <Select
+            value={selectedCharacterId || NONE_CHARACTER_VALUE}
+            onValueChange={(value) => setSelectedCharacterId(value === NONE_CHARACTER_VALUE ? '' : value)}
           >
-            <option value="">{t('character.selectCharacterPlaceholder')}</option>
-            {availableCharacters.map((char) => (
-              <option key={char.id} value={char.id}>
-                {char.name} ({t('character.appearancesCount', { count: char.appearances.length })})
-              </option>
-            ))}
-          </select>
+            <SelectTrigger controlSize="default">
+              <SelectValue placeholder={t('character.selectCharacterPlaceholder')} />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={NONE_CHARACTER_VALUE}>{t('character.selectCharacterPlaceholder')}</SelectItem>
+              {availableCharacters.map((char) => (
+                <SelectItem key={char.id} value={char.id}>
+                  {char.name} ({t('character.appearancesCount', { count: char.appearances.length })})
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
       )}
 
       {isSubAppearance && (
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-foreground block">
+          <label className="block text-sm font-medium text-foreground">
             {t('character.changeReason')} <span className="text-destructive">*</span>
           </label>
-          <input
+          <Input
             type="text"
             value={changeReason}
             onChange={(e) => setChangeReason(e.target.value)}
             placeholder={t('character.changeReasonPlaceholder')}
-            className="w-full rounded-md border border-input bg-background w-full px-3 py-2 text-sm"
+            controlSize="default"
           />
         </div>
       )}
 
       {!isSubAppearance && (
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-foreground block">
+          <label className="block text-sm font-medium text-foreground">
             {t('character.name')} <span className="text-destructive">*</span>
           </label>
-          <input
+          <Input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={t('character.namePlaceholder')}
-            className="w-full rounded-md border border-input bg-background w-full px-3 py-2 text-sm"
+            controlSize="default"
           />
         </div>
       )}
 
       {!isSubAppearance && (
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-foreground block">
-            {t('artStyle.title')}
-          </label>
+          <label className="block text-sm font-medium text-foreground">{t('artStyle.title')}</label>
           <div className="grid grid-cols-2 gap-2">
             {ART_STYLES.map((style) => (
               <button
                 key={style.value}
                 type="button"
                 onClick={() => setArtStyle(style.value)}
-                className={`inline-flex items-center justify-center px-3 py-2 rounded-lg text-sm border transition-all justify-start ${artStyle === style.value
-                  ? 'bg-primary/10 text-primary hover:bg-primary/15 border-primary/40'
-                  : 'border border-border bg-muted/50 hover:bg-muted border-border text-muted-foreground'
+                className={`inline-flex h-9 items-center justify-start gap-2 rounded-sm border px-3 text-[13px] transition-colors ${artStyle === style.value
+                  ? 'border-accent/45 bg-accent/[0.12] text-accent'
+                  : 'border-border bg-card text-secondary hover:border-accent/35 hover:bg-accent/[0.06] hover:text-foreground'
                   }`}
               >
                 <span>{style.preview}</span>
@@ -221,57 +217,47 @@ export default function CharacterCreationForm({
       )}
 
       {createMode === 'reference' && (
-        <div className="rounded-xl border border-border bg-muted/30 rounded-xl p-4 space-y-3 border border-border">
+        <div className="space-y-3 rounded-xl border border-border bg-muted/35 p-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-sm font-medium text-primary">
-              <PhotoIcon className="w-4 h-4" />
+            <div className="flex items-center gap-2 text-sm font-medium text-foreground">
+              <PhotoIcon className="h-4 w-4 text-accent" />
               <span>{t('character.uploadReference')}</span>
             </div>
-            <span className="text-xs text-muted-foreground">{t('character.pasteHint')}</span>
+            <span className="text-xs text-secondary">{t('character.pasteHint')}</span>
           </div>
 
-          <div className="rounded-xl border border-border bg-card flex items-center gap-2 p-2 rounded-lg">
-            <span className="text-xs text-muted-foreground shrink-0">{t('character.generationMode')}：</span>
-            {(() => {
-              const subTabs = ['direct', 'extract'] as const
-              const subIdx = subTabs.indexOf(referenceSubMode)
-              return (
-                <div className="flex-1 rounded-md p-0.5" style={{ background: 'rgba(0,0,0,0.04)' }}>
-                  <div className="relative grid gap-1" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
-                    <div
-                      className="absolute bottom-0.5 top-0.5 rounded-sm bg-white transition-transform duration-200"
-                      style={{
-                        boxShadow: '0 1px 4px rgba(0,0,0,0.15), 0 0 0 0.5px rgba(0,0,0,0.06)',
-                        width: 'calc(100% / 2)',
-                        transform: `translateX(${subIdx * 100}%)`,
-                      }}
-                    />
-                    <button
-                      onClick={() => setReferenceSubMode('direct')}
-                      className={`relative z-[1] px-3 py-1.5 text-xs rounded-sm transition-colors cursor-pointer ${referenceSubMode === 'direct' ? 'text-foreground font-medium' : 'text-muted-foreground hover:text-muted-foreground'}`}
-                    >
-                      {t('character.directGenerate')}
-                    </button>
-                    <button
-                      onClick={() => setReferenceSubMode('extract')}
-                      className={`relative z-[1] px-3 py-1.5 text-xs rounded-sm transition-colors cursor-pointer ${referenceSubMode === 'extract' ? 'text-foreground font-medium' : 'text-muted-foreground hover:text-muted-foreground'}`}
-                    >
-                      {t('character.extractPrompt')}
-                    </button>
-                  </div>
-                </div>
-              )
-            })()}
+          <div className="rounded-lg border border-border bg-card p-1">
+            <div className="grid grid-cols-2 gap-1">
+              <Button
+                type="button"
+                onClick={() => setReferenceSubMode('direct')}
+                variant={referenceSubMode === 'direct' ? 'secondary' : 'ghost'}
+                className="h-8 justify-center"
+              >
+                {t('character.directGenerate')}
+              </Button>
+              <Button
+                type="button"
+                onClick={() => setReferenceSubMode('extract')}
+                variant={referenceSubMode === 'extract' ? 'secondary' : 'ghost'}
+                className="h-8 justify-center"
+              >
+                {t('character.extractPrompt')}
+              </Button>
+            </div>
           </div>
 
           {referenceSubMode === 'extract' && (
-            <button
+            <Button
+              type="button"
               onClick={handleExtractDescription}
               disabled={isExtracting || referenceImagesBase64.length === 0}
-              className="inline-flex items-center justify-center bg-primary/10 text-primary hover:bg-primary/15 w-full px-3 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+              variant="outline"
+              className="w-full"
             >
+              <AppIcon name="sparklesAlt" className="h-4 w-4" />
               {isExtracting ? t('aiDesign.generating') : t('character.extractFirst')}
-            </button>
+            </Button>
           )}
 
           <CharacterCreationPreview
@@ -282,34 +268,34 @@ export default function CharacterCreationForm({
             onClearReference={handleClearReference}
           />
 
-          <button
+          <Button
+            type="button"
             onClick={handleCreateWithReference}
             disabled={isSubmitting || !name.trim() || referenceImagesBase64.length === 0}
-            className={`inline-flex items-center justify-center w-full px-4 py-2.5 rounded-lg transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm ${referenceSubMode === 'extract'
-              ? 'bg-primary/10 text-primary hover:bg-primary/15'
-              : 'bg-primary text-primary-foreground hover:bg-primary/90'
-              }`}
+            variant={referenceSubMode === 'extract' ? 'secondary' : 'default'}
+            className="w-full"
           >
+            <AppIcon name="plus" className="h-4 w-4" />
             {isSubmitting ? t('common.creating') : t('character.convertToSheet')}
-          </button>
+          </Button>
         </div>
       )}
 
       {createMode === 'description' && (
         <>
           {!isSubAppearance && (
-            <div className="rounded-xl border border-border bg-muted/30 rounded-xl p-4 space-y-3 border border-border">
-              <div className="flex items-center gap-2 text-sm font-medium text-primary">
-                <SparklesIcon className="w-4 h-4" />
+            <div className="space-y-3 rounded-xl border border-border bg-muted/35 p-4">
+              <div className="flex items-center gap-2 text-sm font-medium text-foreground">
+                <SparklesIcon className="h-4 w-4 text-accent" />
                 <span>{t('aiDesign.title')}</span>
               </div>
               <div className="flex gap-2">
-                <input
+                <Input
                   type="text"
                   value={aiInstruction}
                   onChange={(e) => setAiInstruction(e.target.value)}
                   placeholder={t('aiDesign.placeholder')}
-                  className="w-full rounded-md border border-input bg-background flex-1 px-3 py-2 text-sm"
+                  className="flex-1"
                   disabled={isAiDesigning}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && !e.shiftKey) {
@@ -318,41 +304,46 @@ export default function CharacterCreationForm({
                     }
                   }}
                 />
-                <button
+                <Button
+                  type="button"
                   onClick={handleAiDesign}
                   disabled={isAiDesigning || !aiInstruction.trim()}
-                  className="inline-flex items-center justify-center bg-primary/10 text-primary hover:bg-primary/15 px-4 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed text-sm whitespace-nowrap"
+                  variant="outline"
+                  className="whitespace-nowrap"
                 >
+                  <SparklesIcon className="h-4 w-4" />
                   {isAiDesigning ? t('aiDesign.generating') : t('aiDesign.generate')}
-                </button>
+                </Button>
               </div>
             </div>
           )}
 
           <div className="space-y-2">
-            <label className="block text-sm font-medium text-foreground block">
+            <label className="block text-sm font-medium text-foreground">
               {isSubAppearance ? t('character.modifyDescription') : t('character.description')} <span className="text-destructive">*</span>
             </label>
-            <textarea
+            <Textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={4}
               placeholder={isSubAppearance
                 ? t('character.modifyDescriptionPlaceholder')
                 : t('character.descPlaceholder')}
-              className="w-full rounded-md border border-input bg-background w-full px-3 py-2 text-sm resize-none"
+              className="resize-none"
             />
           </div>
 
-          <button
+          <Button
+            type="button"
             onClick={handleSubmit}
             disabled={isSubmitting || (isSubAppearance
               ? !selectedCharacterId.trim() || !changeReason.trim() || !description.trim()
               : !name.trim() || !description.trim())}
-            className="inline-flex items-center justify-center bg-primary text-primary-foreground hover:bg-primary/90 w-full px-4 py-2.5 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed text-sm"
+            className="w-full"
           >
+            <AppIcon name="plus" className="h-4 w-4" />
             {isSubmitting ? t('common.adding') : t('common.add')}
-          </button>
+          </Button>
         </>
       )}
     </div>

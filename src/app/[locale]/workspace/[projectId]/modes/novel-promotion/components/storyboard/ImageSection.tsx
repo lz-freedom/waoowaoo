@@ -123,7 +123,7 @@ export default function ImageSection({
           triggerPulse()
           onRegeneratePanelImage(panelId, 1, false)
         }}
-        className="inline-flex items-center justify-center rounded-md bg-emerald-100 px-3 py-2 text-sm font-medium text-emerald-700 transition-colors hover:bg-emerald-200 mt-1 px-4 py-2 text-xs rounded-lg transition-all active:scale-95"
+        className="inline-flex items-center justify-center rounded-md bg-accent/[0.12] px-3 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent/[0.2] mt-1 px-4 py-2 text-xs rounded-lg transition-all active:scale-95"
       >
         {t('panel.generateImage')}
       </button>

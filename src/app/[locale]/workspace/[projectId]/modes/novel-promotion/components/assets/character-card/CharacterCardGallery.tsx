@@ -50,7 +50,7 @@ export default function CharacterCardGallery(props: CharacterCardGalleryProps) {
               <div
                 onClick={() => props.onImageClick(url)}
                 className={`rounded-lg overflow-hidden border-2 transition-all cursor-pointer relative ${isThisSelected
-                  ? 'border-emerald-300 ring-2 ring-primary/40'
+                  ? 'border-accent/[0.35] ring-2 ring-primary/40'
                   : 'border-border hover:border-primary/40'
                   }`}
               >
